@@ -5,10 +5,5 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 4
     steps:
-      - run: |
-          curl -sLm 40 https://everyayah.com/data/ > a.html & curl -sLm 40 https://mirrors.quranicaudio.com/everyayah/ > b.html & curl -sLm 40 https://everyayah.com/data/recitations.js > c.js & wait
-          wc -c a.html b.html c.js
-          cat c.js | tr -d '\n ' | grep -o '"subfolder":"[^"]*"' | sed 's/^/JS /' || true
-          for h in https://everyayah.com/data https://www.everyayah.com/data https://mirrors.quranicaudio.com/everyayah; do
-          (grep -o 'href="[^"?]*/"' a.html; grep -o 'href="[^"?]*/"' b.html; grep -o '"subfolder" *: *"[^"]*"' c.js | sed 's/.*: *"\(.*\)"/href="\1\/"/') | sed 's/href="//;s/"$//' | grep -v '^[/.]' | sort -u | sed "s|^|$h/|"; done > urls
-          xargs -P 12 -I{} sh -c 'n=0; for a in 001001 002286 114006; do t=$(curl -sm 12 -r 0-99 -o /dev/null -w "%{http_code}:%{content_type}" "{}$a.mp3"); case "$t" in 20*audio*) n=$((n+1));; esac; done; [ $n = 3 ] && echo "GOOD {}" || true' < urls | sort
+      - uses: actions/checkout@v7
+      - run: python3 .github/check_reciters.py
