@@ -114,7 +114,7 @@ public class SlidingTabLayout extends HorizontalScrollView {
     mTabPadding = (int) (TAB_VIEW_PADDING_DIPS * density);
 
     mSelectedTabColor = ContextCompat.getColor(context, R.color.accent_color);
-    mUnselectedTabColor = ContextCompat.getColor(context, R.color.tab_unselected_color);
+    mUnselectedTabColor = ContextCompat.getColor(context, R.color.sura_details_color);
 
     mTabTypeface = Typeface.create(ResourcesCompat.getFont(context, com.quran.mobile.common.ui.core.R.font.app_font), Typeface.BOLD);
 

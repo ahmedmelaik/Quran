@@ -8,6 +8,7 @@ import android.graphics.Color;
 import android.preference.PreferenceManager;
 
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
 import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
 
@@ -317,6 +318,10 @@ public class QuranSettings implements PageThemeSettings {
   public int getPageThemeBackgroundColor() {
     if (isNightMode()) {
       int brightness = getNightModeBackgroundBrightness();
+      if (brightness == Constants.DEFAULT_NIGHT_MODE_BACKGROUND_BRIGHTNESS) {
+        // the night color of the rest of the app
+        return ContextCompat.getColor(appContext, R.color.night_page);
+      }
       return Color.rgb(brightness, brightness, brightness);
     }
     return getDayPageBackgroundColor();

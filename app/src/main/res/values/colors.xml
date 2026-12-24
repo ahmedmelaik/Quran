@@ -4,6 +4,8 @@
   <color name="card_edge">#ffffffff</color>
   <!-- behind the selected tab of the index -->
   <color name="tab_pill">#ffe4dbcd</color>
+  <!-- pages in night mode, which can be on while the app is in day mode -->
+  <color name="night_page">#ff0d0a19</color>
   <color name="toolbar">@color/surface</color>
   <color name="toolbar_text">#ff232b27</color>
   <color name="toolbar_icon_tint">#ff232b27</color>
