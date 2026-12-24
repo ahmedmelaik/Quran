@@ -22,7 +22,7 @@ def check(qari):
 
 
 catalog = json.load(open('common/audio/catalogs/hafs.json'))
-with ThreadPoolExecutor(4) as pool:
+with ThreadPoolExecutor(10) as pool:
     results = list(pool.map(check, catalog['qaris']))
 for qari, missing in results:
     print('MISSING' if missing else 'ok', qari['id'], qari['nameResource'], qari['url'], *missing)

@@ -214,12 +214,15 @@ fun QuranPageWrapper(
     isNightMode,
     backgroundColor = if (isNightMode) {
       val brightness = displaySettings.nightModeBackgroundBrightness
-      Color(brightness, brightness, brightness)
+      if (brightness == 0) NIGHT_PAGE_COLOR else Color(brightness, brightness, brightness)
     } else {
       displaySettings.dayBackgroundColor?.let { Color(it) }
     }
   )
 }
+
+// the night color of the rest of the app, the same as night_page in the app module
+private val NIGHT_PAGE_COLOR = Color(0xFF0D0A19)
 
 private fun shouldShowLineFor(page: Int, line: Int): Boolean {
   return page > 3 && line > 0

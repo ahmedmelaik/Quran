@@ -175,7 +175,7 @@ class BookmarkUIConverterTest {
       QuranRowFactory(quranInfo, QuranDisplayData(quranInfo)),
       quranInfo
     )
-    val arabicName = "مرجعيات الصفحات القديمة"
+    val arabicName = "علامات الصفحات القديمة"
     val names = listOf("Old Page Bookmarks", " old page BOOKMARKS ", arabicName, "Review")
     val tags = names.mapIndexed { index, name -> Tag(index.toString(), name) }
     val data = tags.map { BookmarkRowData.CollectionItem(it, 0) }

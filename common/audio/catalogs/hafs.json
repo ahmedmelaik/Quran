@@ -112,7 +112,7 @@
     {
       "id": 12,
       "nameResource": "qari_muaiqly",
-      "url": "https://mirrors.quranicaudio.com/everyayah/MaherAlMuaiqly128kbps/",
+      "url": "https://everyayah.com/data/MaherAlMuaiqly128kbps/",
       "opusUrl": null,
       "path": "12",
       "hasGaplessAlternative": false,
@@ -175,7 +175,7 @@
     {
       "id": 19,
       "nameResource": "qari_walk",
-      "url": "https://mirrors.quranicaudio.com/everyayah/English/Sahih_Intnl_Ibrahim_Walk_192kbps/",
+      "url": "https://everyayah.com/data/English/Sahih_Intnl_Ibrahim_Walk_192kbps/",
       "opusUrl": null,
       "path": "19",
       "hasGaplessAlternative": false,
@@ -184,7 +184,7 @@
     {
       "id": 20,
       "nameResource": "qari_qatami_gapless",
-      "url": "https://mirrors.quranicaudio.com/everyayah/Nasser_Alqatami_128kbps/",
+      "url": "https://everyayah.com/data/Nasser_Alqatami_128kbps/",
       "opusUrl": null,
       "path": "20",
       "hasGaplessAlternative": false,
@@ -193,7 +193,7 @@
     {
       "id": 21,
       "nameResource": "qari_akram_al_alaqmi",
-      "url": "https://mirrors.quranicaudio.com/everyayah/Akram_AlAlaqimy_128kbps/",
+      "url": "https://everyayah.com/data/Akram_AlAlaqimy_128kbps/",
       "opusUrl": null,
       "path": "21",
       "hasGaplessAlternative": false,
@@ -202,7 +202,7 @@
     {
       "id": 22,
       "nameResource": "qari_ali_hajjaj_alsouasi_gapless",
-      "url": "https://mirrors.quranicaudio.com/everyayah/Ali_Hajjaj_AlSuesy_128kbps/",
+      "url": "https://everyayah.com/data/Ali_Hajjaj_AlSuesy_128kbps/",
       "opusUrl": null,
       "path": "22",
       "hasGaplessAlternative": false,
@@ -211,7 +211,7 @@
     {
       "id": 23,
       "nameResource": "qari_ali_jaber_gapless",
-      "url": "https://mirrors.quranicaudio.com/everyayah/Ali_Jaber_64kbps/",
+      "url": "https://everyayah.com/data/Ali_Jaber_64kbps/",
       "opusUrl": null,
       "path": "23",
       "hasGaplessAlternative": false,
@@ -229,7 +229,7 @@
     {
       "id": 25,
       "nameResource": "qari_ajamy_gapless",
-      "url": "https://mirrors.quranicaudio.com/everyayah/ahmed_ibn_ali_al_ajamy_128kbps/",
+      "url": "https://everyayah.com/data/ahmed_ibn_ali_al_ajamy_128kbps/",
       "opusUrl": null,
       "path": "25",
       "hasGaplessAlternative": false,
@@ -238,7 +238,7 @@
     {
       "id": 26,
       "nameResource": "qari_fares_abbad_gapless",
-      "url": "https://mirrors.quranicaudio.com/everyayah/Fares_Abbad_64kbps/",
+      "url": "https://everyayah.com/data/Fares_Abbad_64kbps/",
       "opusUrl": null,
       "path": "26",
       "hasGaplessAlternative": false,
@@ -247,7 +247,7 @@
     {
       "id": 27,
       "nameResource": "qari_juhany_gapless",
-      "url": "https://mirrors.quranicaudio.com/everyayah/Abdullaah_3awwaad_Al-Juhaynee_128kbps/",
+      "url": "https://everyayah.com/data/Abdullaah_3awwaad_Al-Juhaynee_128kbps/",
       "opusUrl": null,
       "path": "27",
       "hasGaplessAlternative": false,
@@ -256,7 +256,7 @@
     {
       "id": 28,
       "nameResource": "qari_abdullah_matroud_gapless",
-      "url": "https://mirrors.quranicaudio.com/everyayah/Abdullah_Matroud_128kbps/",
+      "url": "https://everyayah.com/data/Abdullah_Matroud_128kbps/",
       "opusUrl": null,
       "path": "28",
       "hasGaplessAlternative": false,
@@ -265,7 +265,7 @@
     {
       "id": 29,
       "nameResource": "qari_abdulmuhsin_qasim_gapless",
-      "url": "https://mirrors.quranicaudio.com/everyayah/Muhsin_Al_Qasim_192kbps/",
+      "url": "https://everyayah.com/data/Muhsin_Al_Qasim_192kbps/",
       "opusUrl": null,
       "path": "29",
       "hasGaplessAlternative": false,
@@ -274,7 +274,7 @@
     {
       "id": 30,
       "nameResource": "qari_ahmad_nauina_gapless",
-      "url": "https://mirrors.quranicaudio.com/everyayah/Ahmed_Neana_128kbps/",
+      "url": "https://everyayah.com/data/Ahmed_Neana_128kbps/",
       "opusUrl": null,
       "path": "30",
       "hasGaplessAlternative": false,
@@ -283,7 +283,7 @@
     {
       "id": 31,
       "nameResource": "qari_sahl_yaseen_gapless",
-      "url": "https://mirrors.quranicaudio.com/everyayah/Sahl_Yassin_128kbps/",
+      "url": "https://everyayah.com/data/Sahl_Yassin_128kbps/",
       "opusUrl": null,
       "path": "31",
       "hasGaplessAlternative": false,
@@ -292,7 +292,7 @@
     {
       "id": 32,
       "nameResource": "qari_salah_budair_gapless",
-      "url": "https://mirrors.quranicaudio.com/everyayah/Salah_Al_Budair_128kbps/",
+      "url": "https://everyayah.com/data/Salah_Al_Budair_128kbps/",
       "opusUrl": null,
       "path": "32",
       "hasGaplessAlternative": false,
@@ -301,7 +301,7 @@
     {
       "id": 33,
       "nameResource": "qari_salah_bukhatir_gapless",
-      "url": "https://mirrors.quranicaudio.com/everyayah/Salaah_AbdulRahman_Bukhatir_128kbps/",
+      "url": "https://everyayah.com/data/Salaah_AbdulRahman_Bukhatir_128kbps/",
       "opusUrl": null,
       "path": "33",
       "hasGaplessAlternative": false,
@@ -310,7 +310,7 @@
     {
       "id": 34,
       "nameResource": "qari_khalifa_taniji_gapless",
-      "url": "https://mirrors.quranicaudio.com/everyayah/khalefa_al_tunaiji_64kbps/",
+      "url": "https://everyayah.com/data/khalefa_al_tunaiji_64kbps/",
       "opusUrl": null,
       "path": "34",
       "hasGaplessAlternative": false,
@@ -318,8 +318,8 @@
     },
     {
       "id": 35,
-      "nameResource": "qari_mostafa_ismaeel_gapless",
-      "url": "https://mirrors.quranicaudio.com/everyayah/Mustafa_Ismail_48kbps/",
+      "nameResource": "qari_mahmoud_ali_albana_gapless",
+      "url": "https://everyayah.com/data/mahmoud_ali_al_banna_32kbps/",
       "opusUrl": null,
       "path": "35",
       "hasGaplessAlternative": false,
@@ -327,8 +327,8 @@
     },
     {
       "id": 36,
-      "nameResource": "qari_mahmoud_ali_albana_gapless",
-      "url": "https://mirrors.quranicaudio.com/everyayah/mahmoud_ali_al_banna_32kbps/",
+      "nameResource": "qari_aziz_alili_gapless",
+      "url": "https://everyayah.com/data/aziz_alili_128kbps/",
       "opusUrl": null,
       "path": "36",
       "hasGaplessAlternative": false,
@@ -336,8 +336,8 @@
     },
     {
       "id": 37,
-      "nameResource": "qari_aziz_alili_gapless",
-      "url": "https://mirrors.quranicaudio.com/everyayah/aziz_alili_128kbps/",
+      "nameResource": "qari_ibrahim_alakhdar_gapless",
+      "url": "https://everyayah.com/data/Ibrahim_Akhdar_32kbps/",
       "opusUrl": null,
       "path": "37",
       "hasGaplessAlternative": false,
@@ -345,8 +345,8 @@
     },
     {
       "id": 38,
-      "nameResource": "qari_ibrahim_alakhdar_gapless",
-      "url": "https://mirrors.quranicaudio.com/everyayah/Ibrahim_Akhdar_32kbps/",
+      "nameResource": "qari_khalid_qahtani_gapless",
+      "url": "https://everyayah.com/data/Khaalid_Abdullaah_al-Qahtaanee_192kbps/",
       "opusUrl": null,
       "path": "38",
       "hasGaplessAlternative": false,
@@ -354,8 +354,8 @@
     },
     {
       "id": 39,
-      "nameResource": "qari_khalid_qahtani_gapless",
-      "url": "https://mirrors.quranicaudio.com/everyayah/Khaalid_Abdullaah_al-Qahtaanee_192kbps/",
+      "nameResource": "qari_husary_muallim_gapless",
+      "url": "https://mirrors.quranicaudio.com/everyayah/Husary_Muallim_128kbps/",
       "opusUrl": null,
       "path": "39",
       "hasGaplessAlternative": false,
@@ -363,8 +363,8 @@
     },
     {
       "id": 40,
-      "nameResource": "qari_husary_muallim_gapless",
-      "url": "https://mirrors.quranicaudio.com/everyayah/Husary_Muallim_128kbps/",
+      "nameResource": "qari_yasser_salama_hadr_gapless",
+      "url": "https://mirrors.quranicaudio.com/everyayah/Yaser_Salamah_128kbps/",
       "opusUrl": null,
       "path": "40",
       "hasGaplessAlternative": false,
@@ -372,19 +372,10 @@
     },
     {
       "id": 41,
-      "nameResource": "qari_yasser_salama_hadr_gapless",
-      "url": "https://mirrors.quranicaudio.com/everyayah/Yaser_Salamah_128kbps/",
+      "nameResource": "qari_nabil_rifa3i_gapless",
+      "url": "https://everyayah.com/data/Nabil_Rifa3i_48kbps/",
       "opusUrl": null,
       "path": "41",
-      "hasGaplessAlternative": false,
-      "db": null
-    },
-    {
-      "id": 42,
-      "nameResource": "qari_nabil_rifa3i_gapless",
-      "url": "https://mirrors.quranicaudio.com/everyayah/Nabil_Rifa3i_48kbps/",
-      "opusUrl": null,
-      "path": "42",
       "hasGaplessAlternative": false,
       "db": null
     }
