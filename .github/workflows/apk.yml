@@ -73,6 +73,7 @@ jobs:
       - name: Save the pictures
         if: always()
         run: |
+          cp apk/*.apk screens/quran.apk
           cd screens
           git init -q -b screens
           git config user.name 'github-actions[bot]'

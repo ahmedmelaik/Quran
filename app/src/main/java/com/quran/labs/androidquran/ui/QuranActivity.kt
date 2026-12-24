@@ -598,12 +598,19 @@ class QuranActivity : AppCompatActivity(),
   @Composable
   private fun HomeSections() {
     val space = dimensionResource(UiCoreR.dimen.home_bar_space)
-    val padding = WindowInsets.safeDrawing
-      .exclude(WindowInsets.ime)
+    val insets = WindowInsets.safeDrawing.exclude(WindowInsets.ime)
+    val padding = insets
+      .only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom)
       .add(WindowInsets(bottom = space))
       .asPaddingValues()
     val arabicNames = remember { arabicSuraNames(this) }
-    Box(Modifier.fillMaxSize().pageBackground(LocalLook.current)) {
+    // the screens scroll below the status bar rather than under it
+    Box(
+      Modifier
+        .fillMaxSize()
+        .pageBackground(LocalLook.current)
+        .windowInsetsPadding(insets.only(WindowInsetsSides.Top))
+    ) {
       when (section) {
         HomeSection.HOME -> Home(arabicNames, padding)
         HomeSection.LISTEN -> Listen(arabicNames, padding)

@@ -76,8 +76,14 @@ def walk(prefix):
 
 def main():
     OUT.mkdir(exist_ok=True)
+    adb('root')
+    adb('wait-for-device')
+    shell('setprop persist.sys.locale ar-EG; setprop ctl.restart zygote')
+    time.sleep(20)
+    while shell('getprop sys.boot_completed').strip() != '1' or 'package:' not in shell('pm path android'):
+        time.sleep(3)
+    time.sleep(10)
     adb('install', '-r', '-g', sys.argv[1], check=True)
-    shell(f'cmd locale set-app-locales {APP} --user 0 --locales ar-EG')
     shell('cmd uimode night no')
     shell(f'am start -n {APP}/{CODE}.QuranDataActivity')
     time.sleep(8)
