@@ -3,6 +3,7 @@
     <item android:state_activated="true">
       <shape>
         <solid android:color="@color/accent_color_dark" />
+        <corners android:radius="22dp" />
       </shape>
     </item>
     <item android:drawable="@drawable/quran_row_ripple" />

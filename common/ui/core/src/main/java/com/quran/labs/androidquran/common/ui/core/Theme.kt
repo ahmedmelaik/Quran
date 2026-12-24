@@ -11,8 +11,12 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
+import com.quran.labs.androidquran.common.ui.core.look.DayLook
+import com.quran.labs.androidquran.common.ui.core.look.LocalLook
+import com.quran.labs.androidquran.common.ui.core.look.NightLook
 
 private val LightColors = lightColorScheme(
   secondary = lightSecondary,
@@ -77,6 +81,7 @@ private fun accentedColors(accent: QuranAccent, useDarkTheme: Boolean): ColorSch
   )
 }
 
+private val arabicFontLanguages = listOf("ar", "fa")
 private val forceLtr = listOf("huawei", "lenovo", "tecno")
 
 object QuranIcons {
@@ -130,6 +135,10 @@ fun QuranTheme(
     lightQuranColors
   }
 
+  val look = if (useDarkTheme) NightLook else DayLook
+  val language = LocalConfiguration.current.locales[0].language
+  val typography = if (language in arabicFontLanguages) ArabicTypography else LatinTypography
+
   // hack workaround for https://issuetracker.google.com/issues/266059178
   // crashes on Lollipop / MR1, mostly on Huawei and Lenovo devices due to
   // Compose in RTL. Force LTR for all Composables on Lollipop to attempt
@@ -144,10 +153,10 @@ fun QuranTheme(
     }
 
   CompositionLocalProvider(*locals) {
-    CompositionLocalProvider(LocalQuranColors provides quranColors) {
+    CompositionLocalProvider(LocalQuranColors provides quranColors, LocalLook provides look) {
       MaterialTheme(
         colorScheme = colors,
-        typography = AppTypography,
+        typography = typography,
         content = content
       )
     }

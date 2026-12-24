@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- the eight pointed star behind a sura number -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="44dp"
+    android:height="44dp"
+    android:viewportWidth="44"
+    android:viewportHeight="44">
+  <path
+      android:pathData="M22.00,2.00 L27.86,7.86 L36.14,7.86 L36.14,16.14 L42.00,22.00 L36.14,27.86 L36.14,36.14 L27.86,36.14 L22.00,42.00 L16.14,36.14 L7.86,36.14 L7.86,27.86 L2.00,22.00 L7.86,16.14 L7.86,7.86 L16.14,7.86 Z"
+      android:strokeWidth="1.2"
+      android:strokeColor="?attr/quranAccent"
+      android:strokeLineJoin="round" />
+</vector>

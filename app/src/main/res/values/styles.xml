@@ -20,6 +20,11 @@
 
   <style name="ToolbarTitleText" parent="TextAppearance.Widget.AppCompat.Toolbar.Title" />
 
+  <style name="HomeToolbarTitle" parent="ToolbarTitleText">
+    <item name="android:textSize">24sp</item>
+    <item name="android:textStyle">bold</item>
+  </style>
+
   <style name="ToolbarSubtitleText" parent="TextAppearance.Widget.AppCompat.Toolbar.Subtitle" />
 
   <style name="NotificationText" parent="android:TextAppearance.StatusBar.EventContent" />

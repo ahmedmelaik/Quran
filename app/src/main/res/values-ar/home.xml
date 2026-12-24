@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="home_title">القرآن</string>
+  <string name="home_greeting">السلام عليكم</string>
+  <string name="home_question">ماذا ستتلو اليوم؟</string>
+  <string name="home_continue">تابع القراءة</string>
+  <string name="home_start">ابدأ القراءة</string>
+  <string name="home_sections">الأقسام</string>
+  <string name="home_juz">الجزء</string>
+  <string name="home_page">الصفحة</string>
+  <string name="home_page_of">من %1$s</string>
+  <string name="home_sura">السورة</string>
+  <string name="home_page_number">صفحة %1$s</string>
+  <string name="home_all_suras">%1$s سورة</string>
+  <string name="home_all_juzs">%1$s جزءًا</string>
+  <string name="home_saved">المحفوظة</string>
+  <string name="home_on_ayahs">على الآيات</string>
+  <string name="home_day">نهاري</string>
+  <string name="home_night">ليلي</string>
+  <string name="home_use_day">التبديل إلى الوضع النهاري</string>
+  <string name="home_use_night">التبديل إلى الوضع الليلي</string>
+  <string name="home_open_mushaf">افتح المصحف</string>
+  <string name="tab_home">الرئيسية</string>
+  <string name="tab_index">الفهرس</string>
+  <string name="tab_listen">الاستماع</string>
+  <string name="tab_settings">الإعدادات</string>
+  <string name="index_suras">السور</string>
+  <string name="index_juzs">الأجزاء</string>
+  <string name="index_notes">الملاحظات</string>
+  <string name="listen_play">تشغيل السورة</string>
+  <string name="listen_next">السورة التالية</string>
+  <string name="listen_previous">السورة السابقة</string>
+  <string name="listen_reciters">القراء</string>
+  <string name="listen_downloads">إدارة التنزيلات</string>
+  <string name="settings_look">المظهر</string>
+  <string name="settings_reading">القراءة</string>
+  <string name="settings_sound">الصوت</string>
+  <string name="settings_app">التطبيق</string>
+  <string name="settings_translations">الترجمات والتفسير</string>
+  <string name="settings_reciter">القارئ</string>
+  <string name="settings_all">كل الإعدادات</string>
+</resources>

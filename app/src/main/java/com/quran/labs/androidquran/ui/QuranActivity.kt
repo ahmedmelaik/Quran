@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.DialogInterface
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.content.res.Configuration
 import android.os.Build
 import android.os.Bundle
 import android.view.Menu
@@ -15,23 +16,60 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.enableEdgeToEdge
+import androidx.annotation.StringRes
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AlertDialog.Builder
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.view.ActionMode
 import androidx.appcompat.widget.SearchView
 import androidx.appcompat.widget.Toolbar
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.add
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.exclude
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
+import androidx.core.content.edit
 import androidx.core.net.toUri
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.isInvisible
+import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.FragmentPagerAdapter
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.withResumed
+import androidx.preference.PreferenceManager
 import androidx.viewpager.widget.ViewPager
+import com.quran.data.core.QuranInfo
+import com.quran.data.dao.RecentPagesDao
 import com.quran.data.model.Page
 import com.quran.data.model.SuraAyah
 import com.quran.labs.androidquran.AboutUsActivity
@@ -41,7 +79,16 @@ import com.quran.labs.androidquran.QuranPreferenceActivity
 import com.quran.labs.androidquran.R
 import com.quran.labs.androidquran.SearchActivity
 import com.quran.labs.androidquran.ShortcutsActivity
+import com.quran.labs.androidquran.common.audio.model.QariItem
+import com.quran.labs.androidquran.common.audio.repository.CurrentQariManager
+import com.quran.labs.androidquran.common.ui.core.QuranTheme
+import com.quran.labs.androidquran.common.ui.core.look.HomeBar
+import com.quran.labs.androidquran.common.ui.core.look.HomeBarItem
+import com.quran.labs.androidquran.common.ui.core.look.LocalLook
+import com.quran.labs.androidquran.common.ui.core.look.LookIcons
+import com.quran.labs.androidquran.common.ui.core.look.pageBackground
 import com.quran.labs.androidquran.data.Constants
+import com.quran.labs.androidquran.data.QuranDisplayData
 import com.quran.labs.androidquran.feature.reading.model.LatestPageTracker
 import com.quran.labs.androidquran.model.bookmark.LegacyBookmarksMigrator
 import com.quran.labs.androidquran.presenter.data.QuranIndexEventLogger
@@ -56,24 +103,37 @@ import com.quran.labs.androidquran.ui.fragment.SuraListFragment
 import com.quran.labs.androidquran.ui.helpers.JumpDestination
 import com.quran.labs.androidquran.ui.helpers.QuranNavigator
 import com.quran.labs.androidquran.ui.helpers.QuranRow
+import com.quran.labs.androidquran.ui.home.HomeScreen
+import com.quran.labs.androidquran.ui.home.IndexPart
+import com.quran.labs.androidquran.ui.home.ListenScreen
+import com.quran.labs.androidquran.ui.home.ReadingPlace
+import com.quran.labs.androidquran.ui.home.SettingsScreen
+import com.quran.labs.androidquran.ui.home.SuraCard
+import com.quran.labs.androidquran.ui.home.arabicSuraNames
 import com.quran.labs.androidquran.util.AudioUtils
 import com.quran.labs.androidquran.util.QuranSettings
 import com.quran.labs.androidquran.util.QuranUtils
+import com.quran.labs.androidquran.util.ThemeUtil
 import com.quran.labs.androidquran.view.SlidingTabLayout
 import com.quran.mobile.di.ExtraScreenProvider
+import com.quran.mobile.feature.downloadmanager.AudioManagerActivity
 import com.quran.mobile.feature.notes.NotesFragment
 import dev.zacsweers.metro.Inject
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
 import io.reactivex.rxjava3.core.Completable
 import io.reactivex.rxjava3.disposables.CompositeDisposable
+import java.util.concurrent.TimeUnit.MILLISECONDS
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import java.util.concurrent.TimeUnit.MILLISECONDS
+import kotlinx.coroutines.withContext
+import com.quran.mobile.common.ui.core.R as UiCoreR
 import com.quran.mobile.feature.notes.R as NotesR
 
 /**
- * The home screen activity for the app. Displays a toolbar and 4 fragments:
+ * The home screen activity for the app. A bottom bar switches between the home, index, listen and
+ * settings sections. The index displays a toolbar and 4 fragments:
  *
  *  * [SuraListFragment]
  *  * [JuzListFragment]
@@ -121,7 +181,20 @@ class QuranActivity : AppCompatActivity(),
   @Inject
   lateinit var extraScreens: Set<@JvmSuppressWildcards ExtraScreenProvider>
 
+  @Inject
+  lateinit var recentPagesDao: RecentPagesDao
+  @Inject
+  lateinit var currentQariManager: CurrentQariManager
+  @Inject
+  lateinit var quranInfo: QuranInfo
+  @Inject
+  lateinit var quranDisplayData: QuranDisplayData
+
   private var jumpToPageOnResume: Int? = null
+
+  private var section by mutableStateOf(HomeSection.HOME)
+  private var listenSura by mutableIntStateOf(Constants.SURA_FIRST)
+  private lateinit var backToHomeCallback: OnBackPressedCallback
 
   public override fun onCreate(savedInstanceState: Bundle?) {
     enableEdgeToEdge()
@@ -158,7 +231,7 @@ class QuranActivity : AppCompatActivity(),
     val tb = findViewById<Toolbar>(R.id.toolbar)
     setSupportActionBar(tb)
     val ab = supportActionBar
-    ab?.setTitle(R.string.app_name)
+    ab?.setTitle(R.string.tab_index)
 
     val pager = findViewById<ViewPager>(R.id.index_pager)
     pager.offscreenPageLimit = 3
@@ -170,6 +243,8 @@ class QuranActivity : AppCompatActivity(),
     jumpToPageOnResume = mirrorIfRtl(tab)
 
     if (savedInstanceState != null) {
+      section = HomeSection.entries[savedInstanceState.getInt(SI_SECTION, HomeSection.HOME.ordinal)]
+      listenSura = savedInstanceState.getInt(SI_LISTEN_SURA, Constants.SURA_FIRST)
       showedTranslationUpgradeDialog = savedInstanceState.getBoolean(
           SI_SHOWED_UPGRADE_DIALOG, false
       )
@@ -186,6 +261,7 @@ class QuranActivity : AppCompatActivity(),
         }
       }
     }
+    setUpHomeSections()
     checkBookmarkMigration()
     updateTranslationsListAsNeeded()
     quranIndexEventLogger.logAnalytics()
@@ -321,6 +397,20 @@ class QuranActivity : AppCompatActivity(),
       supportFragmentManager.addOnBackStackChangedListener(listener)
     }
 
+    // registered first, so that search, selections and fragments handle back before it
+    backToHomeCallback = object : OnBackPressedCallback(false) {
+      override fun handleOnBackPressed() {
+        val mode = supportActionMode
+        val search = searchItem
+        when {
+          mode != null -> mode.finish()
+          search != null && search.isActionViewExpanded -> search.collapseActionView()
+          else -> show(HomeSection.HOME)
+        }
+      }
+    }
+    onBackPressedDispatcher.addCallback(this, backToHomeCallback)
+
     // collapse the search view if it's expanded on back press
     val searchItemExpanded = searchItem?.isActionViewExpanded ?: false
     searchItemCollapserCallback = object : OnBackPressedCallback(searchItemExpanded) {
@@ -455,7 +545,165 @@ class QuranActivity : AppCompatActivity(),
     // the tab rather than its position, since rtl flips the order
     val position = jumpToPageOnResume ?: findViewById<ViewPager>(R.id.index_pager).currentItem
     outState.putInt(SI_SELECTED_TAB, mirrorIfRtl(position))
+    outState.putInt(SI_SECTION, section.ordinal)
+    outState.putInt(SI_LISTEN_SURA, listenSura)
     super.onSaveInstanceState(outState)
+  }
+
+  private fun setUpHomeSections() {
+    findViewById<ComposeView>(R.id.home_sections).setContent {
+      QuranTheme { HomeSections() }
+    }
+    findViewById<ComposeView>(R.id.home_bar).setContent {
+      QuranTheme {
+        val items = HomeSection.entries.map { HomeBarItem(it.icon, stringResource(it.title)) { show(it) } }
+        Box(
+          contentAlignment = Alignment.BottomCenter,
+          modifier = Modifier
+            .fillMaxWidth()
+            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
+            .windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Bottom))
+            .padding(start = 20.dp, end = 20.dp, bottom = 10.dp)
+        ) {
+          HomeBar(items, section.ordinal, stringResource(R.string.home_open_mushaf), ::jumpToLastPage)
+        }
+      }
+    }
+    show(section)
+  }
+
+  private fun show(section: HomeSection) {
+    if (section != HomeSection.INDEX) {
+      searchItem?.collapseActionView()
+      supportActionMode?.finish()
+    }
+    this.section = section
+    findViewById<View>(R.id.root).isInvisible = section != HomeSection.INDEX
+    findViewById<View>(R.id.home_sections).isVisible = section != HomeSection.INDEX
+    backToHomeCallback.isEnabled = section != HomeSection.HOME
+  }
+
+  internal fun openIndex(part: IndexPart, search: Boolean = false) {
+    show(HomeSection.INDEX)
+    val tab = when (part) {
+      IndexPart.SURAS -> SURA_LIST
+      IndexPart.JUZS -> JUZ2_LIST
+      IndexPart.BOOKMARKS -> BOOKMARKS_LIST
+      IndexPart.NOTES -> NOTES_LIST
+    }
+    findViewById<ViewPager>(R.id.index_pager).setCurrentItem(mirrorIfRtl(tab), false)
+    if (search) searchItem?.expandActionView()
+  }
+
+  @Composable
+  private fun HomeSections() {
+    val space = dimensionResource(UiCoreR.dimen.home_bar_space)
+    val padding = WindowInsets.safeDrawing
+      .exclude(WindowInsets.ime)
+      .add(WindowInsets(bottom = space))
+      .asPaddingValues()
+    val arabicNames = remember { arabicSuraNames(this) }
+    Box(Modifier.fillMaxSize().pageBackground(LocalLook.current)) {
+      when (section) {
+        HomeSection.HOME -> Home(arabicNames, padding)
+        HomeSection.LISTEN -> Listen(arabicNames, padding)
+        HomeSection.SETTINGS -> SettingsSection(padding)
+        HomeSection.INDEX -> Unit
+      }
+    }
+  }
+
+  @Composable
+  private fun Home(arabicNames: List<String>, padding: PaddingValues) {
+    val latestPage by remember { latestPageFlow }.collectAsStateWithLifecycle(Constants.NO_PAGE)
+    val recentPages by remember { recentPagesDao.recentPagesFlow() }.collectAsStateWithLifecycle(emptyList())
+    val place = latestPage.takeIf { quranInfo.isValidPage(it) }?.let { page ->
+      ReadingPlace(
+        page = page,
+        pageCount = quranInfo.numberOfPages,
+        juz = quranInfo.getJuzFromPage(page),
+        sura = quranDisplayData.safelyGetSuraOnPage(page)
+      )
+    }
+    val cards = remember(latestPage, recentPages) {
+      val readPages = (listOf(latestPage) + recentPages.map { it.page }).filter { quranInfo.isValidPage(it) }
+      val read = readPages.map { quranDisplayData.safelyGetSuraOnPage(it) to it }
+      val suggested = SUGGESTED_SURAS.map { it to quranInfo.getPageNumberForSura(it) }
+      (read + suggested).distinctBy { it.first }.take(3).map { (sura, page) ->
+        SuraCard(sura, arabicNames[sura - 1], quranInfo.getJuzFromPage(page), page)
+      }
+    }
+    HomeScreen(
+      place = place,
+      cards = cards,
+      onSearch = { openIndex(IndexPart.SURAS, search = true) },
+      onToggleTheme = { setNight(!isNight()) },
+      onOpenPage = ::jumpTo,
+      onContinue = ::jumpToLastPage,
+      onOpenIndex = { openIndex(it) },
+      contentPadding = padding
+    )
+  }
+
+  @Composable
+  private fun Listen(arabicNames: List<String>, padding: PaddingValues) {
+    val qaris by produceState(emptyList<QariItem>()) {
+      value = withContext(Dispatchers.IO) { audioUtils.getQariList(this@QuranActivity) }
+    }
+    val currentQari by remember { currentQariManager.flow() }.collectAsStateWithLifecycle(null)
+    val sura = listenSura
+    ListenScreen(
+      sura = sura,
+      arabicName = arabicNames[sura - 1],
+      title = quranDisplayData.getSuraName(this, sura, wantPrefix = true),
+      detail = quranDisplayData.getSuraListMetaString(this, sura),
+      qaris = qaris,
+      currentQariId = currentQari?.id,
+      onSura = { listenSura = it },
+      onPlay = { playSura(sura) },
+      onQari = { currentQariManager.setCurrentQari(it) },
+      onDownloads = ::openDownloads,
+      contentPadding = padding
+    )
+  }
+
+  @Composable
+  private fun SettingsSection(padding: PaddingValues) {
+    val currentQari by remember { currentQariManager.flow() }.collectAsStateWithLifecycle(null)
+    SettingsScreen(
+      qariName = currentQari?.let { stringResource(it.nameResource) }.orEmpty(),
+      onNight = ::setNight,
+      onTranslations = ::launchTranslationActivity,
+      onAllSettings = { startActivity(Intent(this, QuranPreferenceActivity::class.java)) },
+      onQari = { show(HomeSection.LISTEN) },
+      onDownloads = ::openDownloads,
+      onHelp = { startActivity(Intent(this, HelpActivity::class.java)) },
+      onAbout = { startActivity(Intent(this, AboutUsActivity::class.java)) },
+      contentPadding = padding
+    )
+  }
+
+  private fun openDownloads() {
+    startActivity(Intent(this, AudioManagerActivity::class.java))
+  }
+
+  private fun playSura(sura: Int) {
+    val start = SuraAyah(sura, 1)
+    startActivity(
+      quranNavigator.intentFor(Page(quranInfo.getPageFromSuraAyah(start.sura, start.ayah)), showTranslation = false)
+        .putExtra(PagerActivity.EXTRA_PLAY_SURA, sura)
+    )
+  }
+
+  private fun isNight(): Boolean =
+    resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
+
+  /** Changing the theme recreates this activity. */
+  private fun setNight(night: Boolean) {
+    if (night == isNight()) return
+    val theme = if (night) Constants.THEME_DARK else Constants.THEME_LIGHT
+    PreferenceManager.getDefaultSharedPreferences(this).edit { putString(Constants.PREF_APP_THEME, theme) }
+    ThemeUtil.setTheme(theme)
   }
 
   private fun jumpToLastPage() {
@@ -545,6 +793,13 @@ class QuranActivity : AppCompatActivity(),
     }
   }
 
+  private enum class HomeSection(@param:StringRes val title: Int, val icon: ImageVector) {
+    HOME(R.string.tab_home, LookIcons.Home),
+    INDEX(R.string.tab_index, LookIcons.Index),
+    LISTEN(R.string.tab_listen, LookIcons.Listen),
+    SETTINGS(R.string.tab_settings, LookIcons.Tune)
+  }
+
   private inner class PagerAdapter(fm: FragmentManager) :
       FragmentPagerAdapter(fm) {
 
@@ -566,17 +821,21 @@ class QuranActivity : AppCompatActivity(),
 
   companion object {
     private val TITLES = intArrayOf(
-        R.string.quran_sura,
-        R.string.quran_juz2,
+        R.string.index_suras,
+        R.string.index_juzs,
         R.string.menu_bookmarks,
         NotesR.string.notes_title
     )
     const val EXTRA_SHOW_TRANSLATION_UPGRADE = "transUp"
     private const val SI_SHOWED_UPGRADE_DIALOG = "si_showed_dialog"
     private const val SI_SELECTED_TAB = "si_selected_tab"
+    private const val SI_SECTION = "si_section"
+    private const val SI_LISTEN_SURA = "si_listen_sura"
     private const val SURA_LIST = 0
     private const val JUZ2_LIST = 1
     private const val BOOKMARKS_LIST = 2
+    private const val NOTES_LIST = 3
+    private val SUGGESTED_SURAS = listOf(18, 36, 67) // Al-Kahf, Ya-Sin, Al-Mulk
     private var updatedTranslations = false
   }
 }

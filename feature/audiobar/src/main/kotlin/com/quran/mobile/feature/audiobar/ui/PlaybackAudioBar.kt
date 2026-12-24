@@ -17,6 +17,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.quran.labs.androidquran.common.ui.core.QuranIcons
 import com.quran.labs.androidquran.common.ui.core.QuranTheme
+import com.quran.labs.androidquran.common.ui.core.look.BallButton
 import com.quran.mobile.feature.audiobar.R
 import com.quran.mobile.feature.audiobar.state.AudioBarState
 import com.quran.mobile.feature.audiobar.state.AudioBarUiEvent
@@ -29,13 +30,10 @@ internal fun PlayingAudioBar(
   modifier: Modifier = Modifier
 ) {
   AudioBar(state, eventSink, modifier) {
-    IconButton(
-      modifier = Modifier
-        .width(40.dp)
-        .weight(1f),
-      onClick = { playbackEventSink(AudioBarUiEvent.PlayingPlaybackEvent.Pause) }) {
-      Icon(QuranIcons.Pause, contentDescription = stringResource(R.string.audio_pause))
-    }
+    BallButton(
+      QuranIcons.Pause, stringResource(R.string.audio_pause),
+      onClick = { playbackEventSink(AudioBarUiEvent.PlayingPlaybackEvent.Pause) }, size = 48.dp
+    )
   }
 }
 
@@ -47,13 +45,10 @@ internal fun PausedAudioBar(
   modifier: Modifier = Modifier
 ) {
   AudioBar(state = state, eventSink, modifier = modifier) {
-    IconButton(
-      modifier = Modifier
-        .width(40.dp)
-        .weight(1f),
-      onClick = { pausedEventSink(AudioBarUiEvent.PausedPlaybackEvent.Play) }) {
-      Icon(QuranIcons.PlayArrow, contentDescription = stringResource(R.string.audio_play))
-    }
+    BallButton(
+      QuranIcons.PlayArrow, stringResource(R.string.audio_play),
+      onClick = { pausedEventSink(AudioBarUiEvent.PausedPlaybackEvent.Play) }, size = 48.dp
+    )
   }
 }
 

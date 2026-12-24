@@ -1,20 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+  <color name="card_edge">#21ffffff</color>
+  <color name="tab_pill">#3db59cff</color>
   <color name="toolbar">@color/surface</color>
-  <color name="toolbar_text">#ffffffff</color>
-  <color name="toolbar_icon_tint">#ffffffff</color>
-  <color name="accent_navy_gold">#ffe2af56</color>
-  <color name="header_background">#ff424242</color>
+  <color name="toolbar_text">#fff2eeff</color>
+  <color name="toolbar_icon_tint">#fff2eeff</color>
+  <color name="accent_navy_gold">#ffb59cff</color>
+  <color name="header_background">#ff1a1530</color>
   <color name="header_text_color">@color/sura_number_color</color>
-  <color name="sura_number_color">#7fffffff</color>
-  <color name="surface">#ff212121</color>
-  <color name="secondary_dark_background">#ff303030</color>
+  <color name="sura_number_color">#fff2eeff</color>
+  <color name="surface">#ff0d0a19</color>
+  <color name="secondary_dark_background">#14ffffff</color>
   <color name="ripple_dark">#33ffffff</color>
-  <color name="title_color">#ffffffff</color>
-  <color name="sura_details_color">#b2ffffff</color>
-  <color name="toolbar_secondary_text">#ffffffff</color>
-  <color name="panel_background_color">#ff212121</color>
-  <color name="icon_tint">#ffffffff</color>
+  <color name="title_color">#fff2eeff</color>
+  <color name="sura_details_color">#ffb4accb</color>
+  <color name="toolbar_secondary_text">#ffb4accb</color>
+  <color name="panel_background_color">#ff1a1530</color>
+  <color name="icon_tint">#fff2eeff</color>
   <color name="download_button_background">#ff556f79</color>
 
   <color name="ayah_bookmark_color">#ff81c784</color>

@@ -32,13 +32,13 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.core.content.ContextCompat;
+import androidx.core.content.res.ResourcesCompat;
 import androidx.fragment.app.Fragment;
 import androidx.viewpager.widget.PagerAdapter;
 import androidx.viewpager.widget.ViewPager;
 
 import com.quran.labs.androidquran.R;
 
-import java.util.Locale;
 
 /**
  * To be used with ViewPager to provide a tab indicator component which give constant feedback as to
@@ -80,6 +80,7 @@ public class SlidingTabLayout extends HorizontalScrollView {
 
   private final int mTitleOffset;
   private final int mTabPadding;
+  private final Typeface mTabTypeface;
 
   private int mTabViewLayoutId;
   private int mTabViewTextViewId;
@@ -115,8 +116,10 @@ public class SlidingTabLayout extends HorizontalScrollView {
     mSelectedTabColor = ContextCompat.getColor(context, R.color.accent_color);
     mUnselectedTabColor = ContextCompat.getColor(context, R.color.tab_unselected_color);
 
+    mTabTypeface = Typeface.create(ResourcesCompat.getFont(context, com.quran.mobile.common.ui.core.R.font.app_font), Typeface.BOLD);
+
     mTabStrip = new SlidingTabStrip(context);
-    mTabStrip.setSelectedIndicatorColors(ContextCompat.getColor(context, R.color.indicator_color));
+    mTabStrip.setSelectedIndicatorColors(ContextCompat.getColor(context, R.color.tab_pill));
     addView(mTabStrip, LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT);
   }
 
@@ -184,7 +187,7 @@ public class SlidingTabLayout extends HorizontalScrollView {
     TextView textView = new TextView(context);
     textView.setGravity(Gravity.CENTER);
     textView.setTextSize(TypedValue.COMPLEX_UNIT_SP, TAB_VIEW_TEXT_SIZE_SP);
-    textView.setTypeface(Typeface.DEFAULT_BOLD);
+    textView.setTypeface(mTabTypeface);
     textView.setSingleLine();
     textView.setTextColor(mUnselectedTabColor);
 
@@ -194,7 +197,6 @@ public class SlidingTabLayout extends HorizontalScrollView {
     getContext().getTheme().resolveAttribute(android.R.attr.selectableItemBackground,
         outValue, true);
     textView.setBackgroundResource(outValue.resourceId);
-    textView.setAllCaps(true);
 
     int padding = mTabPadding;
     textView.setPadding(padding, padding, padding, padding);
@@ -211,19 +213,17 @@ public class SlidingTabLayout extends HorizontalScrollView {
         TypedValue.COMPLEX_UNIT_SP, TAB_VIEW_TEXT_SIZE_SP, metrics);
     final TextPaint paint = new TextPaint();
     paint.setTextSize(fontSize);
-    paint.setTypeface(Typeface.DEFAULT_BOLD);
+    paint.setTypeface(mTabTypeface);
 
     final int tabs = adapter.getCount();
     final int[] titleWidths = new int[tabs];
     int widestTitle = 0;
     for (int i = 0; i < tabs; i++) {
       String str = adapter.getPageTitle(i).toString();
-      str = str.toUpperCase(Locale.getDefault());
-
       titleWidths[i] = (int) Math.ceil(paint.measureText(str)) + 2 * mTabPadding;
       widestTitle = Math.max(widestTitle, titleWidths[i]);
     }
-    final boolean equalWidths = widestTitle * tabs <= metrics.widthPixels;
+    final boolean equalWidths = widestTitle * tabs <= metrics.widthPixels - getPaddingLeft() - getPaddingRight();
 
     for (int i = 0; i < tabs; i++) {
       View tabView = null;

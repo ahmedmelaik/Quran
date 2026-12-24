@@ -8,7 +8,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.add
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -47,6 +49,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.selected
@@ -66,6 +69,7 @@ import com.quran.mobile.feature.notes.presenter.NotesState
 import com.quran.page.common.data.QuranNaming
 import com.quran.page.common.data.UthmaniTypefaceProvider
 import androidx.appcompat.R as AppCompatR
+import com.quran.mobile.common.ui.core.R as CoreR
 
 @Composable
 internal fun NotesScreen(
@@ -76,7 +80,9 @@ internal fun NotesScreen(
   Scaffold(
     modifier = Modifier.imePadding(),
     // the home screen handles the other sides
-    contentWindowInsets = ScaffoldDefaults.contentWindowInsets.only(WindowInsetsSides.Bottom),
+    contentWindowInsets = ScaffoldDefaults.contentWindowInsets
+      .only(WindowInsetsSides.Bottom)
+      .add(WindowInsets(bottom = dimensionResource(CoreR.dimen.home_bar_space))),
     snackbarHost = { NotesSnackbar(state) },
     topBar = {
       if (state.isSelecting) {

@@ -7,7 +7,9 @@ import androidx.test.espresso.intent.Intents
 import androidx.test.espresso.intent.matcher.IntentMatchers
 import androidx.test.espresso.matcher.ViewMatchers
 import androidx.test.ext.junit.rules.ActivityScenarioRule
+import com.quran.labs.androidquran.R
 import com.quran.labs.androidquran.base.TestApplication
+import com.quran.labs.androidquran.ui.home.IndexPart
 import org.hamcrest.Matchers
 import org.junit.After
 import org.junit.Before
@@ -37,8 +39,9 @@ class QuranActivityTest {
   @Test
   fun testClickingOnSuraOnListViewNavigatesToSura() {
     //given
-    Espresso.onView(ViewMatchers.withText(Matchers.startsWith("Quran")))
+    Espresso.onView(ViewMatchers.withId(R.id.home_sections))
         .check(ViewAssertions.matches(ViewMatchers.isDisplayed()))
+    rule.scenario.onActivity { it.openIndex(IndexPart.SURAS) }
 
     //when
     Espresso.onView(

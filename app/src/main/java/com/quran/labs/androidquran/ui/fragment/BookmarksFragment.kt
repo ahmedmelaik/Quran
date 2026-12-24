@@ -50,6 +50,7 @@ import com.quran.mobile.feature.sync.QuranSyncManager
 import dev.zacsweers.metro.Inject
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
+import com.quran.mobile.common.ui.core.R as UiCoreR
 
 class BookmarksFragment : Fragment(), QuranTouchListener, BookmarkView {
   private var bookmarksSwipeRefresh: SwipeRefreshLayout? = null
@@ -166,7 +167,7 @@ class BookmarksFragment : Fragment(), QuranTouchListener, BookmarkView {
         0,
         0,
         0,
-        innerPadding.bottom
+        innerPadding.bottom + resources.getDimensionPixelSize(UiCoreR.dimen.home_bar_space)
       )
       insets
     }

@@ -39,8 +39,8 @@ class SelectedTabTest {
 
   private val scheduler = dispatcherRule.testDispatcher.scheduler
 
-  private val suras = R.string.quran_sura
-  private val juzs = R.string.quran_juz2
+  private val suras = R.string.index_suras
+  private val juzs = R.string.index_juzs
   private val bookmarks = R.string.menu_bookmarks
   private val notes = NotesR.string.notes_title
 

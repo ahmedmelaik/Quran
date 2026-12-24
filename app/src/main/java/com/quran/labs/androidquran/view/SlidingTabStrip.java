@@ -28,13 +28,13 @@ class SlidingTabStrip extends LeftToRightLinearLayout {
 
   private static final int DEFAULT_BOTTOM_BORDER_THICKNESS_DIPS = 0;
   private static final byte DEFAULT_BOTTOM_BORDER_COLOR_ALPHA = 0x26;
-  private static final int SELECTED_INDICATOR_THICKNESS_DIPS = 3;
+  private static final int PILL_INSET_DIPS = 4;
   private static final int DEFAULT_SELECTED_INDICATOR_COLOR = 0xFF33B5E5;
 
   private final int mBottomBorderThickness;
   private final Paint mBottomBorderPaint;
 
-  private final int mSelectedIndicatorThickness;
+  private final int mPillInset;
   private final Paint mSelectedIndicatorPaint;
 
   private int mSelectedPosition;
@@ -67,8 +67,8 @@ class SlidingTabStrip extends LeftToRightLinearLayout {
     mBottomBorderPaint = new Paint();
     mBottomBorderPaint.setColor(defaultBottomBorderColor);
 
-    mSelectedIndicatorThickness = (int) (SELECTED_INDICATOR_THICKNESS_DIPS * density);
-    mSelectedIndicatorPaint = new Paint();
+    mPillInset = (int) (PILL_INSET_DIPS * density);
+    mSelectedIndicatorPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
   }
 
   void setCustomTabColorizer(SlidingTabLayout.TabColorizer customTabColorizer) {
@@ -97,7 +97,7 @@ class SlidingTabStrip extends LeftToRightLinearLayout {
         ? mCustomTabColorizer
         : mDefaultTabColorizer;
 
-    // Thick colored underline below the current selection
+    // Rounded pill behind the current selection
     if (childCount > 0) {
       View selectedTitle = getChildAt(mSelectedPosition);
       int left = selectedTitle.getLeft();
@@ -120,8 +120,8 @@ class SlidingTabStrip extends LeftToRightLinearLayout {
 
       mSelectedIndicatorPaint.setColor(color);
 
-      canvas.drawRect(left, height - mSelectedIndicatorThickness, right,
-          height, mSelectedIndicatorPaint);
+      canvas.drawRoundRect(left + mPillInset, mPillInset, right - mPillInset, height - mPillInset,
+          height, height, mSelectedIndicatorPaint);
     }
 
     // Thin underline along the entire bottom edge

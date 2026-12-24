@@ -54,7 +54,7 @@ class ReaderThemeTest {
     settings.pageTheme = PageThemeConstants.PAGE_THEME_LIGHT
     assertThat(settings.isNightMode).isFalse()
     assertThat(settings.isLightPage).isTrue()
-    assertThat(settings.pageThemeBackgroundColor).isEqualTo(0xffffffff.toInt())
+    assertThat(settings.pageThemeBackgroundColor).isEqualTo(0xfff9f6f1.toInt())
     settings.pageTheme = PageThemeConstants.PAGE_THEME_SEPIA
     assertThat(settings.isLightPage).isFalse()
     assertThat(settings.pageThemeBackgroundColor).isEqualTo(0xfff8ebd5.toInt())

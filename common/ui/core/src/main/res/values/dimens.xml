@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- the room the floating home bar takes at the bottom of the home screens -->
+  <dimen name="home_bar_space">104dp</dimen>
+</resources>

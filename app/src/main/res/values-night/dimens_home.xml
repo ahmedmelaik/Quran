@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- a shadow would show through the glass cards -->
+  <dimen name="row_elevation">0dp</dimen>
+</resources>

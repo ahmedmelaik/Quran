@@ -34,6 +34,7 @@ import com.quran.labs.androidquran.util.QuranSettings
 import com.quran.labs.androidquran.util.QuranUtils
 import dev.zacsweers.metro.Inject
 import kotlinx.coroutines.launch
+import com.quran.mobile.common.ui.core.R as UiCoreR
 
 class SuraListFragment : Fragment(), QuranTouchListener {
 
@@ -92,7 +93,7 @@ class SuraListFragment : Fragment(), QuranTouchListener {
       )
       recyclerView.updateLayoutParams<ViewGroup.MarginLayoutParams> {
         // top, left, right are handled by QuranActivity
-        view.setPadding(0, 0, 0, insets.bottom)
+        view.setPadding(0, 0, 0, insets.bottom + resources.getDimensionPixelSize(UiCoreR.dimen.home_bar_space))
       }
 
       // if we return WindowInsetsCompat.CONSUMED, the SnackBar won't
