@@ -249,6 +249,7 @@ dependencies {
   implementation(libs.kotlinx.coroutines.core)
   implementation(libs.kotlinx.coroutines.android)
 
+  implementation(libs.androidx.activity.compose)
   implementation(libs.adhan)
 
   implementation(libs.retrofit)
