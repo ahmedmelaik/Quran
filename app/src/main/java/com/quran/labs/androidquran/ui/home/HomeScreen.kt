@@ -46,6 +46,8 @@ import com.quran.labs.androidquran.common.ui.core.look.Dial
 import com.quran.labs.androidquran.common.ui.core.look.LocalLook
 import com.quran.labs.androidquran.common.ui.core.look.LookIcons
 import com.quran.labs.androidquran.common.ui.core.look.RoundButton
+import com.quran.labs.androidquran.common.ui.core.look.raised
+import com.quran.labs.androidquran.prayer.NextPrayer
 import com.quran.labs.androidquran.util.QuranUtils
 
 /** A sura on the carousel and the page it opens. */
@@ -61,12 +63,15 @@ internal enum class IndexPart { SURAS, JUZS, BOOKMARKS, NOTES }
 
 /**
  * @param place null until something was read
+ * @param prayer null until the prayer times are known
  * @param cards the most recent sura first
  */
 @Composable
 internal fun HomeScreen(
   place: ReadingPlace?,
   cards: List<SuraCard>,
+  prayer: NextPrayer?,
+  onPrayers: () -> Unit,
   onSearch: () -> Unit,
   onToggleTheme: () -> Unit,
   onOpenPage: (Int) -> Unit,
@@ -86,6 +91,7 @@ internal fun HomeScreen(
     Column(Modifier.padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
       TopRow(onSearch, onToggleTheme)
       Greeting()
+      PrayerCard(prayer, onPrayers)
     }
     if (cards.isNotEmpty()) Carousel(cards, onOpenPage)
     Column(Modifier.padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(24.dp)) {
@@ -134,6 +140,46 @@ private fun Greeting() {
       fontWeight = FontWeight.Bold,
       modifier = Modifier.semantics { heading() }
     )
+  }
+}
+
+/** The next prayer, or the way to set the prayer times up. */
+@Composable
+private fun PrayerCard(prayer: NextPrayer?, onClick: () -> Unit) {
+  val look = LocalLook.current
+  Row(
+    verticalAlignment = Alignment.CenterVertically,
+    horizontalArrangement = Arrangement.spacedBy(14.dp),
+    modifier = Modifier
+      .fillMaxWidth()
+      .raised(RoundedCornerShape(24.dp))
+      .clickable(role = Role.Button, onClick = onClick)
+      .padding(horizontal = 16.dp, vertical = 12.dp)
+  ) {
+    Icon(LookIcons.Mosque, contentDescription = null, tint = look.accentText, modifier = Modifier.size(26.dp))
+    Column(Modifier.weight(1f)) {
+      Text(
+        if (prayer == null) stringResource(R.string.prayer_title) else stringResource(prayer.name),
+        color = look.ink,
+        style = MaterialTheme.typography.titleMedium,
+        fontWeight = FontWeight.Bold
+      )
+      Text(
+        prayer?.remaining ?: stringResource(R.string.prayer_set_up),
+        color = look.muted,
+        style = MaterialTheme.typography.bodySmall
+      )
+    }
+    if (prayer == null) {
+      Icon(LookIcons.Chevron, contentDescription = null, tint = look.muted, modifier = Modifier.size(18.dp))
+    } else {
+      Text(
+        prayer.time,
+        color = look.accentText,
+        style = MaterialTheme.typography.titleLarge,
+        fontWeight = FontWeight.Bold
+      )
+    }
   }
 }
 

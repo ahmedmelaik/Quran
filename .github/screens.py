@@ -76,6 +76,108 @@ def walk(prefix):
     tap('الرئيسية')
 
 
+def set_clock(time_of_day):
+    """Moves the clock within 25 December 2026, when dhuhr in Riyadh is at 11:53."""
+    shell(f'date 1225{time_of_day[0]}2026.{time_of_day[1]}')
+
+
+def adhan_state():
+    services = shell(f'dumpsys activity services {APP}')
+    players = [line.strip() for line in shell('dumpsys audio').splitlines() if 'USAGE_ALARM' in line and 'state:started' in line]
+    return f'service running: {"prayer.AdhanService" in services}\nalarm players: {players}\n'
+
+
+def prayers():
+    """The prayer times in Riyadh, and the adhan of dhuhr on a locked, idle phone with the app closed."""
+    report = []
+    shot('prayer-1-home-before')
+    shell('settings put global auto_time 0; cmd alarm set-timezone Asia/Riyadh')
+    set_clock(('0930', '00'))
+    tap('مواقيت الصلاة')
+    for _ in range(12):
+        adb('emu', 'geo', 'fix', '46.6753', '24.7136')
+        time.sleep(2)
+        if on_screen('الظهر'):
+            break
+        tap('تحديد موقعي')
+    shot('prayer-2-times')
+    tap('العصر')
+    shot('prayer-3-reminder')
+    tap('إشعار')
+    shell('input swipe 540 1900 540 500 300')
+    shot('prayer-4-settings')
+    tap('تذكير قبل الصلاة')
+    shot('prayer-5-before')
+    shell('input keyevent 4')
+    time.sleep(1)
+    tap('الهيئة')
+    shot('prayer-6-method')
+    shell('input keyevent 4')
+    time.sleep(1)
+    tap('استمع إلى الأذان')
+    time.sleep(2)
+    report.append('sample\n' + adhan_state())
+    tap('إيقاف الأذان')
+    shell('input keyevent 4')
+    time.sleep(1)
+    shot('prayer-7-home')
+
+    # leaves the app, lets the system close it and puts the phone to sleep
+    shell('input keyevent 3')
+    time.sleep(6)
+    shell(f'am kill {APP}')
+    set_clock(('1152', '20'))
+    time.sleep(3)
+    shell(f'am kill {APP}')
+    shell('dumpsys battery unplug; input keyevent 223')
+    time.sleep(2)
+    report.append('closed: ' + str(not shell(f'pidof {APP}').strip()) + '\nidle: ' + shell('dumpsys deviceidle force-idle'))
+    report.append('alarm\n' + '\n'.join(
+        line.strip() for line in shell('dumpsys alarm').splitlines() if 'PrayerAlarmReceiver' in line)[:600])
+    time.sleep(50)
+    report.append('dhuhr at ' + shell('date') + adhan_state())
+    shell('dumpsys deviceidle unforce; dumpsys battery reset; input keyevent 224')
+    shot('prayer-8-adhan-locked')
+    shell('wm dismiss-keyguard')
+    time.sleep(2)
+    shell('cmd statusbar expand-notifications')
+    shot('prayer-9-adhan')
+    tap('إيقاف')
+    time.sleep(2)
+    report.append('after stop\n' + adhan_state())
+    shell('cmd statusbar collapse')
+
+    # asr was set to a notification
+    set_clock(('1451', '40'))
+    time.sleep(35)
+    report.append('asr at ' + shell('date') + adhan_state())
+    shell('cmd statusbar expand-notifications')
+    shot('prayer-10-notification')
+    shell('cmd statusbar collapse')
+
+    # a silent phone shows maghrib without a sound
+    shell('cmd audio set-ringer-mode SILENT')
+    set_clock(('1711', '40'))
+    time.sleep(35)
+    report.append('maghrib, silent, ' + shell('cmd audio get-ringer-mode') + adhan_state())
+    shell('cmd statusbar expand-notifications')
+    shot('prayer-11-silent')
+    shell('cmd statusbar collapse; cmd audio set-ringer-mode NORMAL')
+    (OUT / 'prayer.txt').write_text('\n'.join(report))
+    shell('settings put global auto_time 1')
+    shell(f'am start -n {APP}/{CODE}.QuranDataActivity')
+    time.sleep(6)
+    shell('cmd uimode night yes')
+    time.sleep(4)
+    tap('العشاء')
+    shot('prayer-12-night')
+    shell('input keyevent 4')
+    time.sleep(1)
+    shell('cmd uimode night no')
+    time.sleep(4)
+    shell('input swipe 540 700 540 1700 300')
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     adb('root')
@@ -98,6 +200,7 @@ def main():
         time.sleep(6)
     else:
         shot('0-stuck')
+    prayers()
     walk('day')
     tap('الفهرس')
     tap('السور')

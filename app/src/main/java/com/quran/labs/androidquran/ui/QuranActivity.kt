@@ -91,6 +91,11 @@ import com.quran.labs.androidquran.data.Constants
 import com.quran.labs.androidquran.data.QuranDisplayData
 import com.quran.labs.androidquran.feature.reading.model.LatestPageTracker
 import com.quran.labs.androidquran.model.bookmark.LegacyBookmarksMigrator
+import com.quran.labs.androidquran.prayer.PlaceFinder
+import com.quran.labs.androidquran.prayer.PrayerActivity
+import com.quran.labs.androidquran.prayer.PrayerStore
+import com.quran.labs.androidquran.prayer.currentMinute
+import com.quran.labs.androidquran.prayer.nextPrayer
 import com.quran.labs.androidquran.presenter.data.QuranIndexEventLogger
 import com.quran.labs.androidquran.presenter.translation.TranslationManagerPresenter
 import com.quran.labs.androidquran.service.AudioService
@@ -195,6 +200,8 @@ class QuranActivity : AppCompatActivity(),
   @Inject
   lateinit var quranDisplayData: QuranDisplayData
 
+  private val prayerStore by lazy { PrayerStore(this) }
+
   private var jumpToPageOnResume: Int? = null
 
   private var section by mutableStateOf(HomeSection.HOME)
@@ -270,6 +277,7 @@ class QuranActivity : AppCompatActivity(),
     }
     setUpHomeSections()
     lifecycleScope.launch { listenPlayer.watch() }
+    if (savedInstanceState == null) lifecycleScope.launch { followPlace() }
     checkBookmarkMigration()
     updateTranslationsListAsNeeded()
     quranIndexEventLogger.logAnalytics()
@@ -285,6 +293,11 @@ class QuranActivity : AppCompatActivity(),
   private fun followPlayback(intent: Intent?) {
     listenPlayer.request()?.let { listenSura = it.start.sura }
     if (intent?.getBooleanExtra(EXTRA_LISTEN, false) == true) section = HomeSection.LISTEN
+  }
+
+  /** Keeps the prayer times right on a journey, once they were set up. */
+  private suspend fun followPlace() {
+    if (prayerStore.load().place != null) PlaceFinder(applicationContext, prayerStore).update()
   }
 
   // also covers a restore after process death, which skips QuranDataActivity
@@ -644,6 +657,7 @@ class QuranActivity : AppCompatActivity(),
 
   @Composable
   private fun Home(arabicNames: List<String>, padding: PaddingValues) {
+    val prayerSettings by remember { prayerStore.settings }.collectAsStateWithLifecycle(remember { prayerStore.load() })
     val latestPage by remember { latestPageFlow }.collectAsStateWithLifecycle(Constants.NO_PAGE)
     val recentPages by remember { recentPagesDao.recentPagesFlow() }.collectAsStateWithLifecycle(emptyList())
     val place = latestPage.takeIf { quranInfo.isValidPage(it) }?.let { page ->
@@ -665,6 +679,8 @@ class QuranActivity : AppCompatActivity(),
     HomeScreen(
       place = place,
       cards = cards,
+      prayer = nextPrayer(prayerSettings, currentMinute()),
+      onPrayers = ::openPrayers,
       onSearch = { openIndex(IndexPart.SURAS, search = true) },
       onToggleTheme = { setNight(!isNight()) },
       onOpenPage = ::jumpTo,
@@ -721,6 +737,7 @@ class QuranActivity : AppCompatActivity(),
     SettingsScreen(
       qariName = currentQari?.let { stringResource(it.nameResource) }.orEmpty(),
       onNight = ::setNight,
+      onPrayers = ::openPrayers,
       onTranslations = ::launchTranslationActivity,
       onAllSettings = { startActivity(Intent(this, QuranPreferenceActivity::class.java)) },
       onQari = { show(HomeSection.LISTEN) },
@@ -729,6 +746,10 @@ class QuranActivity : AppCompatActivity(),
       onAbout = { startActivity(Intent(this, AboutUsActivity::class.java)) },
       contentPadding = padding
     )
+  }
+
+  private fun openPrayers() {
+    startActivity(Intent(this, PrayerActivity::class.java))
   }
 
   private fun openDownloads() {

@@ -145,6 +145,9 @@ okhttp-tls = { module = "com.squareup.okhttp3:okhttp-tls" }
 rxandroid = { module = "io.reactivex.rxjava3:rxandroid", version.ref = "rxandroidVersion" }
 rxjava = { module = "io.reactivex.rxjava3:rxjava", version.ref = "rxjavaVersion" }
 
+# prayer times
+adhan = { module = "com.batoulapps.adhan:adhan", version = "1.2.1" }
+
 # retrofit
 retrofit = { module = "com.squareup.retrofit2:retrofit", version.ref = "retrofitVersion" }
 converter-moshi = { module = "com.squareup.retrofit2:converter-moshi", version.ref = "retrofitVersion" }

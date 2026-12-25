@@ -39,6 +39,20 @@ object LookIcons {
     "M3 12 A9 9 0 1 0 21 12 A9 9 0 1 0 3 12 Z M9.5 9.5 A2.5 2.5 0 1 1 12 12.3 V13.5 M12 16.5 V16.6"
   )
 
+  val Mosque by line(
+    "Mosque",
+    "M4 20 V13 C4 9.5 9 8.5 12 5 C15 8.5 20 9.5 20 13 V20 Z M12 5 V2.5 M10 20 V17 A2 2 0 0 1 14 17 V20"
+  )
+  val Bell by line("Bell", "M6 16.5 V11 A6 6 0 0 1 18 11 V16.5 L19.5 18.5 H4.5 Z M10 21 H14 M12 5 V3.5")
+  val BellOff by line(
+    "BellOff", "M6 16.5 V11 A6 6 0 0 1 18 11 V16.5 L19.5 18.5 H4.5 Z M10 21 H14 M12 5 V3.5 M4 4 L20 21"
+  )
+  val Speaker by line(
+    "Speaker", "M4 9.5 V14.5 H7.5 L12 18.5 V5.5 L7.5 9.5 Z M15.5 9 A4.2 4.2 0 0 1 15.5 15 M18 6.5 A8 8 0 0 1 18 17.5"
+  )
+  val Pin by line("Pin", "M12 21 C8 16.5 6 13.5 6 10 A6 6 0 0 1 18 10 C18 13.5 16 16.5 12 21 Z M10 10 A2 2 0 1 0 14 10 A2 2 0 1 0 10 10 Z")
+  val Clock by line("Clock", "M3 12 A9 9 0 1 0 21 12 A9 9 0 1 0 3 12 Z M12 7 V12 L15.5 14")
+
   private fun line(name: String, path: String, autoMirror: Boolean = false) = lazy {
     ImageVector.Builder(
       name = "Look.$name",

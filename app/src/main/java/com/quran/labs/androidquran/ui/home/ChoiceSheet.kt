@@ -76,7 +76,7 @@ internal fun List<Choice>.matching(query: String, byNumber: Boolean): List<Choic
   }
 }
 
-/** A searchable list to choose one entry from. */
+/** A list to choose one entry from. A long one is [searchable]. */
 @Composable
 internal fun ChoiceSheet(
   title: String,
@@ -84,7 +84,8 @@ internal fun ChoiceSheet(
   chosenId: Int?,
   showNumbers: Boolean,
   onChoose: (Int) -> Unit,
-  onClosed: () -> Unit
+  onClosed: () -> Unit,
+  searchable: Boolean = true
 ) {
   val look = LocalLook.current
   val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
@@ -102,7 +103,7 @@ internal fun ChoiceSheet(
   ) {
     Column(
       verticalArrangement = Arrangement.spacedBy(12.dp),
-      modifier = Modifier.fillMaxWidth().fillMaxHeight(0.9f).imePadding()
+      modifier = Modifier.fillMaxWidth().then(if (searchable) Modifier.fillMaxHeight(0.9f) else Modifier).imePadding()
     ) {
       Text(
         title,
@@ -111,12 +112,12 @@ internal fun ChoiceSheet(
         fontWeight = FontWeight.Bold,
         modifier = Modifier.padding(horizontal = 20.dp).semantics { heading() }
       )
-      SearchField(query) { query = it }
+      if (searchable) SearchField(query) { query = it }
       LazyColumn(
         state = listState,
         verticalArrangement = Arrangement.spacedBy(10.dp),
         contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 6.dp, bottom = 20.dp),
-        modifier = Modifier.weight(1f)
+        modifier = Modifier.weight(1f, fill = searchable)
       ) {
         if (shown.isEmpty()) {
           item {

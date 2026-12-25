@@ -51,6 +51,7 @@ import com.quran.labs.androidquran.common.ui.core.look.selected
 internal fun SettingsScreen(
   qariName: String,
   onNight: (Boolean) -> Unit,
+  onPrayers: () -> Unit,
   onTranslations: () -> Unit,
   onAllSettings: () -> Unit,
   onQari: () -> Unit,
@@ -77,6 +78,11 @@ internal fun SettingsScreen(
       LookChoice(NightLook, stringResource(R.string.home_night), isNight) { onNight(true) }
     }
 
+    GroupTitle(R.string.prayer_group)
+    Group {
+      SettingRow(LookIcons.Mosque, stringResource(R.string.prayer_settings), onClick = onPrayers)
+    }
+
     GroupTitle(R.string.settings_reading)
     Group {
       SettingRow(QuranIcons.Translate, stringResource(R.string.settings_translations), onClick = onTranslations)
@@ -101,7 +107,7 @@ internal fun SettingsScreen(
 }
 
 @Composable
-private fun GroupTitle(title: Int) {
+internal fun GroupTitle(title: Int) {
   Text(
     stringResource(title),
     color = LocalLook.current.muted,
@@ -148,17 +154,17 @@ private fun RowScope.LookChoice(shown: Look, name: String, isSelected: Boolean, 
 }
 
 @Composable
-private fun Group(content: @Composable () -> Unit) {
+internal fun Group(content: @Composable () -> Unit) {
   Column(Modifier.fillMaxWidth().raised(RoundedCornerShape(24.dp))) { content() }
 }
 
 @Composable
-private fun Line() {
+internal fun Line() {
   HorizontalDivider(color = LocalLook.current.line, modifier = Modifier.padding(horizontal = 16.dp))
 }
 
 @Composable
-private fun SettingRow(icon: ImageVector, title: String, value: String = "", onClick: () -> Unit) {
+internal fun SettingRow(icon: ImageVector, title: String, value: String = "", onClick: () -> Unit) {
   val look = LocalLook.current
   Row(
     verticalAlignment = Alignment.CenterVertically,

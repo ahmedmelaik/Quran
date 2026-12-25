@@ -8,6 +8,7 @@ import com.quran.data.di.AppCoroutineScope
 import com.quran.labs.androidquran.common.audio.util.AudioDecoderCapabilities
 import com.quran.labs.androidquran.core.worker.QuranWorkerFactory
 import com.quran.labs.androidquran.di.component.application.ApplicationComponent
+import com.quran.labs.androidquran.prayer.PrayerAlarms
 import com.quran.labs.androidquran.ui.deleteExpiredSyncReports
 import com.quran.labs.androidquran.util.QuranSettings
 import com.quran.labs.androidquran.util.RecordingLogTree
@@ -50,6 +51,9 @@ open class QuranApplication : Application(), QuranApplicationComponentProvider, 
     // Warm up the (lazy, cached) decoder-capability probe off the main thread so the first
     // playback doesn't pay the MediaCodecList query cost synchronously.
     appCoroutineScope.launch { audioDecoderCapabilities.isOpusSupported() }
+
+    // reminders are lost when the app was force stopped
+    appCoroutineScope.launch { PrayerAlarms.schedule(this@QuranApplication) }
 
     // theme setup
     val theme = quranSettings.currentTheme()
