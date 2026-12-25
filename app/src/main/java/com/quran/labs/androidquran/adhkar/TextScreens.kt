@@ -64,10 +64,10 @@ internal fun AdhkarScreen(texts: Texts, onOpen: (TextPlace) -> Unit, onBack: () 
 internal fun NawawiScreen(texts: Texts, onOpen: (TextPlace) -> Unit, onBack: () -> Unit) {
   val hadiths = loaded(Unit) { texts.nawawi() }.orEmpty()
   TextPage(stringResource(R.string.adhkar_nawawi), onBack) {
-    TextList(R.string.adhkar_source_sunnah) {
+    TextList(R.string.adhkar_source_encyclopedia) {
       itemsIndexed(hadiths, key = { _, hadith -> hadith.id }) { index, hadith ->
         TextRow(
-          hadith.text, "", number = QuranUtils.getLocalizedNumber(hadith.id),
+          hadith.title, "", number = QuranUtils.getLocalizedNumber(hadith.id),
           onClick = { onOpen(TextPlace(TextPlace.Kind.NAWAWI_HADITH, index)) }
         )
       }
@@ -78,7 +78,7 @@ internal fun NawawiScreen(texts: Texts, onOpen: (TextPlace) -> Unit, onBack: () 
 @Composable
 internal fun NawawiHadithScreen(texts: Texts, index: Int, onBack: () -> Unit) {
   val hadiths = loaded(Unit) { texts.nawawi() }
-  HadithPages(hadiths, index, R.string.adhkar_source_sunnah, onBack) { hadith ->
+  HadithPages(hadiths, index, R.string.adhkar_source_encyclopedia, onBack) { hadith ->
     stringResource(R.string.adhkar_hadith_number, QuranUtils.getLocalizedNumber(hadith.id))
   }
 }

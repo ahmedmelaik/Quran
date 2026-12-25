@@ -35,8 +35,9 @@ internal data class HadithList(val items: List<Hadith>)
 @JsonClass(generateAdapter = true)
 internal data class HadithCategory(val id: Int, val title: String, val count: Int)
 
+/** @param version of the encyclopedia, which its terms ask to show */
 @JsonClass(generateAdapter = true)
-internal data class HadithIndex(val categories: List<HadithCategory>)
+internal data class HadithIndex(val version: String, val categories: List<HadithCategory>)
 
 /** Reads the texts that come with the app. */
 internal class Texts(private val context: Context) {

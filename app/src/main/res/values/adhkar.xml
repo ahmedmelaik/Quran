@@ -22,8 +22,7 @@
   <string name="adhkar_explanation">Explanation</string>
   <string name="adhkar_source">Source: %1$s</string>
   <string name="adhkar_source_hisn">Hisn al-Muslim, hisnmuslim.com</string>
-  <string name="adhkar_source_sunnah">Sunnah.com</string>
-  <string name="adhkar_source_encyclopedia">HadeethEnc.com</string>
+  <string name="adhkar_source_encyclopedia">HadeethEnc.com, version 1.9.0</string>
   <plurals name="adhkar_items">
     <item quantity="one">%1$s dhikr</item>
     <item quantity="other">%1$s adhkar</item>

@@ -22,8 +22,7 @@
   <string name="adhkar_explanation">الشرح</string>
   <string name="adhkar_source">المصدر: %1$s</string>
   <string name="adhkar_source_hisn">حصن المسلم، hisnmuslim.com</string>
-  <string name="adhkar_source_sunnah">Sunnah.com</string>
-  <string name="adhkar_source_encyclopedia">موسوعة الأحاديث النبوية، HadeethEnc.com</string>
+  <string name="adhkar_source_encyclopedia">موسوعة الأحاديث النبوية، HadeethEnc.com، الإصدار 1.9.0</string>
   <plurals name="adhkar_items">
     <item quantity="zero">%1$s ذكر</item>
     <item quantity="one">ذكر واحد</item>
