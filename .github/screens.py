@@ -122,7 +122,7 @@ def main():
     shot('day-14-paused')
     tap('تشغيل السورة')
     shell('input keyevent 3')
-    time.sleep(2)
+    time.sleep(6)
     shell('cmd statusbar expand-notifications')
     time.sleep(2)
     shot('day-15-notification')

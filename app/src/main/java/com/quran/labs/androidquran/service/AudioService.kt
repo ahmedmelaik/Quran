@@ -853,6 +853,8 @@ class AudioService : Service(), Player.Listener {
       player.play()
     }
     state = State.Playing
+    // the lock screen and notification only offer to pause what is reported as playing
+    setState(PlaybackStateCompat.STATE_PLAYING)
     updateAudioPlaybackStatus()
 
     audioRequest?.playbackSpeed?.let { speed ->
