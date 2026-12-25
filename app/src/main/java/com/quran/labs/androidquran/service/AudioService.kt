@@ -71,6 +71,7 @@ import com.quran.labs.androidquran.extension.requiresBasmallah
 import com.quran.labs.androidquran.presenter.audio.service.AudioQueue
 import com.quran.labs.androidquran.service.util.QuranDownloadNotifier
 import com.quran.labs.androidquran.ui.PagerActivity
+import com.quran.labs.androidquran.ui.QuranActivity
 import com.quran.labs.androidquran.util.AudioUtils
 import com.quran.labs.androidquran.util.NotificationChannelUtil.setupNotificationChannel
 import com.quran.labs.androidquran.util.QuranSettings
@@ -128,6 +129,9 @@ class AudioService : Service(), Player.Listener {
 
   // should we stop (after preparing is done) or not
   private var shouldStop = false
+
+  // should we pause once preparing is done
+  private var shouldPause = false
 
   // The ID we use for the notification (the onscreen alert that appears
   // at the notification area at the top of the screen as an icon -- and
@@ -388,6 +392,7 @@ class AudioService : Service(), Player.Listener {
         Timber.d("audio request has changed...")
         player?.stop()
         state = State.Stopped
+        shouldPause = false
         Timber.d("stop if playing...")
       }
       processTogglePlaybackRequest()
@@ -645,6 +650,9 @@ class AudioService : Service(), Player.Listener {
       relaxResources(releaseExoPlayer = false, stopForeground = false)
       pauseNotification()
       updateAudioPlaybackStatus()
+    } else if (State.Preparing == state) {
+      shouldPause = true
+      player?.pause()
     } else if (State.Stopped == state) {
       // if we get a pause while we're already stopped, it means we likely woke up because
       // of AudioIntentReceiver, so just stop in this case.
@@ -725,6 +733,7 @@ class AudioService : Service(), Player.Listener {
   }
 
   private fun processStopRequest(force: Boolean = false) {
+    shouldPause = false
     setState(PlaybackStateCompat.STATE_STOPPED)
     serviceHandler.removeMessages(MSG_UPDATE_AUDIO_POS)
     currentWord = null
@@ -1149,12 +1158,19 @@ class AudioService : Service(), Player.Listener {
       notifyAyahChanged()
     }
     updateNotification()
+    if (shouldPause) {
+      shouldPause = false
+      state = State.Playing
+      processPauseRequest()
+      return
+    }
     configAndStartExoPlayer()
   }
 
   /** Updates the notification.  */
   private fun updateNotification() {
     notificationBuilder?.setContentText(getTitle())
+    notificationBuilder?.setContentIntent(notificationPendingIntent)
     if (!didSetNotificationIconOnNotificationBuilder && notificationIcon != null) {
       notificationBuilder?.setLargeIcon(notificationIcon)
       didSetNotificationIconOnNotificationBuilder = true
@@ -1325,6 +1341,7 @@ class AudioService : Service(), Player.Listener {
     }
 
     pauseBuilder.setContentText(getTitle())
+    pauseBuilder.setContentIntent(pi)
     return pauseBuilder
   }
 
@@ -1333,8 +1350,14 @@ class AudioService : Service(), Player.Listener {
       val appContext = applicationContext
       val mutabilityFlag = PendingIntent.FLAG_IMMUTABLE
 
+      // audio that was started from the listen screen leads back to it rather than to the mushaf
+      val intent = if (audioRequest?.startedFromListen == true) {
+        QuranActivity.listenIntent(appContext)
+      } else {
+        Intent(appContext, PagerActivity::class.java)
+      }
       return PendingIntent.getActivity(
-        appContext, REQUEST_CODE_MAIN, Intent(appContext, PagerActivity::class.java),
+        appContext, REQUEST_CODE_MAIN, intent,
         PendingIntent.FLAG_UPDATE_CURRENT or mutabilityFlag
       )
     }

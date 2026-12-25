@@ -103,9 +103,12 @@ import com.quran.labs.androidquran.ui.fragment.SuraListFragment
 import com.quran.labs.androidquran.ui.helpers.JumpDestination
 import com.quran.labs.androidquran.ui.helpers.QuranNavigator
 import com.quran.labs.androidquran.ui.helpers.QuranRow
+import com.quran.labs.androidquran.ui.home.Choice
 import com.quran.labs.androidquran.ui.home.HomeScreen
 import com.quran.labs.androidquran.ui.home.IndexPart
+import com.quran.labs.androidquran.ui.home.ListenPlayer
 import com.quran.labs.androidquran.ui.home.ListenScreen
+import com.quran.labs.androidquran.ui.home.ListenState
 import com.quran.labs.androidquran.ui.home.ReadingPlace
 import com.quran.labs.androidquran.ui.home.SettingsScreen
 import com.quran.labs.androidquran.ui.home.SuraCard
@@ -186,6 +189,8 @@ class QuranActivity : AppCompatActivity(),
   @Inject
   lateinit var currentQariManager: CurrentQariManager
   @Inject
+  lateinit var listenPlayer: ListenPlayer
+  @Inject
   lateinit var quranInfo: QuranInfo
   @Inject
   lateinit var quranDisplayData: QuranDisplayData
@@ -248,6 +253,8 @@ class QuranActivity : AppCompatActivity(),
       showedTranslationUpgradeDialog = savedInstanceState.getBoolean(
           SI_SHOWED_UPGRADE_DIALOG, false
       )
+    } else {
+      followPlayback(intent)
     }
 
     val intent = intent
@@ -262,9 +269,22 @@ class QuranActivity : AppCompatActivity(),
       }
     }
     setUpHomeSections()
+    lifecycleScope.launch { listenPlayer.watch() }
     checkBookmarkMigration()
     updateTranslationsListAsNeeded()
     quranIndexEventLogger.logAnalytics()
+  }
+
+  override fun onNewIntent(intent: Intent) {
+    super.onNewIntent(intent)
+    followPlayback(intent)
+    show(section)
+  }
+
+  /** Shows what is being listened to, after a tap on its notification or a fresh start. */
+  private fun followPlayback(intent: Intent?) {
+    listenPlayer.request()?.let { listenSura = it.start.sura }
+    if (intent?.getBooleanExtra(EXTRA_LISTEN, false) == true) section = HomeSection.LISTEN
   }
 
   // also covers a restore after process death, which skips QuranDataActivity
@@ -344,6 +364,8 @@ class QuranActivity : AppCompatActivity(),
           Completable.timer(500, MILLISECONDS)
               .observeOn(AndroidSchedulers.mainThread())
               .subscribe {
+                // audio of the listen screen plays on, only that of the mushaf ends here
+                if (listenPlayer.isActive()) return@subscribe
                 try {
                   startService(
                     audioUtils.getAudioIntent(this@QuranActivity, AudioService.ACTION_STOP)
@@ -658,17 +680,36 @@ class QuranActivity : AppCompatActivity(),
       value = withContext(Dispatchers.IO) { audioUtils.getQariList(this@QuranActivity) }
     }
     val currentQari by remember { currentQariManager.flow() }.collectAsStateWithLifecycle(null)
+    val playback by remember { listenPlayer.state }.collectAsStateWithLifecycle(ListenState.Stopped)
+    val suras = remember {
+      (Constants.SURA_FIRST..Constants.SURA_LAST).map {
+        Choice(it, quranDisplayData.getSuraName(this, it, wantPrefix = false), quranDisplayData.getSuraListMetaString(this, it))
+      }
+    }
     val sura = listenSura
+    val qari = qaris.firstOrNull { it.id == currentQari?.id }
+    val current = playback.takeIf { it.isFor(sura, qari?.id) } ?: ListenState.Stopped
     ListenScreen(
       sura = sura,
       arabicName = arabicNames[sura - 1],
       title = quranDisplayData.getSuraName(this, sura, wantPrefix = true),
       detail = quranDisplayData.getSuraListMetaString(this, sura),
-      qaris = qaris,
-      currentQariId = currentQari?.id,
-      onSura = { listenSura = it },
-      onPlay = { playSura(sura) },
-      onQari = { currentQariManager.setCurrentQari(it) },
+      ayahCount = quranInfo.getNumberOfAyahs(sura),
+      state = current,
+      suras = suras,
+      qaris = qaris.map { Choice(it.id, it.name) },
+      currentQariId = qari?.id,
+      onSura = { chosen ->
+        // a new choice replaces what is playing, and otherwise waits for the play button
+        if (playback.isBusy && qari != null) listenPlayer.play(chosen, qari)
+        listenSura = chosen
+      },
+      onPlay = { if (qari != null) listenPlayer.toggle(sura, qari) },
+      onQari = { id ->
+        currentQariManager.setCurrentQari(id)
+        val chosen = qaris.firstOrNull { it.id == id }
+        if (playback.isBusy && chosen != null) listenPlayer.play(sura, chosen)
+      },
       onDownloads = ::openDownloads,
       contentPadding = padding
     )
@@ -692,14 +733,6 @@ class QuranActivity : AppCompatActivity(),
 
   private fun openDownloads() {
     startActivity(Intent(this, AudioManagerActivity::class.java))
-  }
-
-  private fun playSura(sura: Int) {
-    val start = SuraAyah(sura, 1)
-    startActivity(
-      quranNavigator.intentFor(Page(quranInfo.getPageFromSuraAyah(start.sura, start.ayah)), showTranslation = false)
-        .putExtra(PagerActivity.EXTRA_PLAY_SURA, sura)
-    )
   }
 
   private fun isNight(): Boolean =
@@ -834,6 +867,7 @@ class QuranActivity : AppCompatActivity(),
         NotesR.string.notes_title
     )
     const val EXTRA_SHOW_TRANSLATION_UPGRADE = "transUp"
+    private const val EXTRA_LISTEN = "listen"
     private const val SI_SHOWED_UPGRADE_DIALOG = "si_showed_dialog"
     private const val SI_SELECTED_TAB = "si_selected_tab"
     private const val SI_SECTION = "si_section"
@@ -844,5 +878,11 @@ class QuranActivity : AppCompatActivity(),
     private const val NOTES_LIST = 3
     private val SUGGESTED_SURAS = listOf(18, 36, 67) // Al-Kahf, Ya-Sin, Al-Mulk
     private var updatedTranslations = false
+
+    /** Opens the listen section, in the open home screen if there is one. */
+    fun listenIntent(context: Context): Intent =
+      Intent(context, QuranActivity::class.java)
+        .putExtra(EXTRA_LISTEN, true)
+        .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
   }
 }

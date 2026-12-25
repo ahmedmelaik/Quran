@@ -28,6 +28,11 @@
   <string name="index_juzs">Juz\'</string>
   <string name="index_notes">Notes</string>
   <string name="listen_play">Play the surah</string>
+  <string name="listen_pause">Pause</string>
+  <string name="listen_ayah">Ayah %1$s of %2$s</string>
+  <string name="listen_search">Search</string>
+  <string name="listen_no_match">Nothing found</string>
+  <string name="listen_failed">Couldn\'t play. Check your internet connection.</string>
   <string name="listen_next">Next surah</string>
   <string name="listen_previous">Previous surah</string>
   <string name="listen_reciters">Reciters</string>

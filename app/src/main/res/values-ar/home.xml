@@ -28,6 +28,11 @@
   <string name="index_juzs">الأجزاء</string>
   <string name="index_notes">الملاحظات</string>
   <string name="listen_play">تشغيل السورة</string>
+  <string name="listen_pause">إيقاف مؤقت</string>
+  <string name="listen_ayah">الآية %1$s من %2$s</string>
+  <string name="listen_search">بحث</string>
+  <string name="listen_no_match">لا توجد نتائج</string>
+  <string name="listen_failed">تعذّر تشغيل الصوت. تحقّق من اتصالك بالإنترنت.</string>
   <string name="listen_next">السورة التالية</string>
   <string name="listen_previous">السورة السابقة</string>
   <string name="listen_reciters">القراء</string>

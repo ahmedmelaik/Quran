@@ -190,7 +190,6 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
   ReadingBookmarkPresenter.Screen {
   private var lastPopupTime: Long = 0
   private var isActionBarHidden = true
-  private var suraToPlay = -1
   private var shouldReconnect = false
   private var showingTranslation = false
   private var needsPermissionToDownloadOver3g = true
@@ -447,7 +446,6 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
         page = extras.getInt("page", Constants.PAGES_FIRST)
         showingTranslation =
           extras.getBoolean(EXTRA_JUMP_TO_TRANSLATION, showingTranslation)
-        suraToPlay = extras.getInt(EXTRA_PLAY_SURA, -1)
         val highlightedSura = extras.getInt(EXTRA_HIGHLIGHT_SURA, -1)
         val highlightedAyah = extras.getInt(EXTRA_HIGHLIGHT_AYAH, -1)
 
@@ -886,11 +884,6 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
             }
             shouldReconnect = false
           })
-    }
-
-    if (suraToPlay in Constants.SURA_FIRST..Constants.SURA_LAST) {
-      playFromAyah(suraToPlay, 1)
-      suraToPlay = -1
     }
   }
 
@@ -1927,7 +1920,6 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
     const val EXTRA_HIGHLIGHT_SURA: String = "highlightSura"
     const val EXTRA_HIGHLIGHT_AYAH: String = "highlightAyah"
     /** start playing this sura once the page is shown */
-    const val EXTRA_PLAY_SURA: String = "playSura"
     const val LAST_WAS_DUAL_PAGES: String = "wasDualPages"
 
     private const val DEFAULT_HIDE_AFTER_TIME: Long = 2000
