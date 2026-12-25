@@ -41,7 +41,7 @@ object LookIcons {
 
   val Mosque by line(
     "Mosque",
-    "M4 20 V13 C4 9.5 9 8.5 12 5 C15 8.5 20 9.5 20 13 V20 Z M12 5 V2.5 M10 20 V17 A2 2 0 0 1 14 17 V20"
+    "M3 20.5 H21 M8 20.5 V13 H20 V20.5 M9 13 C8 9.5 12 8.5 14 5.5 C16 8.5 20 9.5 19 13 M14 5.5 V3.5 M12.3 20.5 V18 A1.7 1.7 0 0 1 15.7 18 V20.5 M4.5 20.5 V6.5"
   )
   val Bell by line("Bell", "M6 16.5 V11 A6 6 0 0 1 18 11 V16.5 L19.5 18.5 H4.5 Z M10 21 H14 M12 5 V3.5")
   val BellOff by line(

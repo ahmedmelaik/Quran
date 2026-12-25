@@ -59,7 +59,10 @@ class PrayerTimetable(
       Prayer.ASR to times.asr,
       Prayer.MAGHRIB to times.maghrib,
       Prayer.ISHA to times.isha
-    ).mapNotNull { (prayer, time: Date?) -> time?.let { PrayerTime(prayer, it.time) } }
+    ).mapNotNull { (prayer, time: Date?) ->
+      // the library leaves stray milliseconds, which would make the same prayer look like a later one
+      time?.let { PrayerTime(prayer, it.time - it.time % MINUTE) }
+    }
   }
 
   /** The prayer before and the prayer after [now]. */

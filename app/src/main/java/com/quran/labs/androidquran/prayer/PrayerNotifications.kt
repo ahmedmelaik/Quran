@@ -66,6 +66,8 @@ class PrayerNotifications(private val context: Context) {
       .setPriority(NotificationCompat.PRIORITY_HIGH)
       .setCategory(NotificationCompat.CATEGORY_REMINDER)
       .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+      // kept apart from the download notifications, which would fold it up and hide the stop button
+      .setGroup(GROUP)
       .setTimeoutAfter(SHOWN_MILLIS)
   }
 
@@ -99,6 +101,7 @@ class PrayerNotifications(private val context: Context) {
     const val ID = 7105
     private const val CHANNEL_ADHAN = "prayer_adhan"
     private const val CHANNEL_REMINDER = "prayer_reminder"
+    private const val GROUP = "prayer"
     private const val SHOWN_MILLIS = 60 * 60_000L
   }
 }

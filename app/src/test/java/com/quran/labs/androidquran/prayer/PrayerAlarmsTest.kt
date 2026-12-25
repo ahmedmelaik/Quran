@@ -36,7 +36,8 @@ class PrayerAlarmsTest {
     store.save(saved)
     PrayerAlarms.schedule(context)
     val intent = shadowOf(shadowOf(alarms).scheduledAlarms.single().operation).savedIntent
-    return Intent(intent).putExtra("remind_at", System.currentTimeMillis())
+    val now = System.currentTimeMillis()
+    return Intent(intent).putExtra("prayer_at", now).putExtra("remind_at", now)
   }
 
   @Test fun `settings are kept`() {
