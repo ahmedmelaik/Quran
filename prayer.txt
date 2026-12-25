@@ -1,0 +1,26 @@
+sample
+service running: False
+alarm players: ['AudioPlaybackConfiguration piid:407 deviceId:2 type:android.media.MediaPlayer u/pid:10192/6459 state:started attr:AudioAttributes: usage=USAGE_ALARM content=CONTENT_TYPE_MUSIC flags=0x800 tags= bundle=null sessionId:417 mutedState:none  FormatInfo{isSpatialized=false, channelMask=0x1, sampleRate=48000}']
+
+closed: True
+idle: Now forced in to deep idle mode
+
+alarm
+tag=*walarm*:com.quran.labs.androidquran.debug/com.quran.labs.androidquran.prayer.PrayerAlarmReceiver
+dhuhr at Fri Dec 25 11:53:15 +03 2026
+service running: True
+alarm players: ['AudioPlaybackConfiguration piid:415 deviceId:2 type:android.media.MediaPlayer u/pid:10192/9692 state:started attr:AudioAttributes: usage=USAGE_ALARM content=CONTENT_TYPE_MUSIC flags=0x800 tags= bundle=null sessionId:425 mutedState:none  FormatInfo{isSpatialized=false, channelMask=0x1, sampleRate=48000}']
+
+after stop
+service running: False
+alarm players: []
+
+asr at Fri Dec 25 14:52:15 +03 2026
+service running: False
+alarm players: []
+
+maghrib, silent, 1
+service running: False
+alarm players: []
+
+ringer again 1
