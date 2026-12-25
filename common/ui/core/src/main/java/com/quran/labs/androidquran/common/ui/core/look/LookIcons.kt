@@ -52,6 +52,13 @@ object LookIcons {
   )
   val Pin by line("Pin", "M12 21 C8 16.5 6 13.5 6 10 A6 6 0 0 1 18 10 C18 13.5 16 16.5 12 21 Z M10 10 A2 2 0 1 0 14 10 A2 2 0 1 0 10 10 Z")
   val Clock by line("Clock", "M3 12 A9 9 0 1 0 21 12 A9 9 0 1 0 3 12 Z M12 7 V12 L15.5 14")
+  val Beads by line(
+    "Beads", "M5 10 A7 7 0 1 0 19 10 A7 7 0 1 0 5 10 Z M12 17 V18.5 M10.5 18.5 H13.5 L14 21.5 H10 Z"
+  )
+  val Quote by line(
+    "Quote", "M4 5 H20 V16.5 H12 L8 20.5 V16.5 H4 Z M8 9 H16 M8 12.5 H13", autoMirror = true
+  )
+  val Restart by line("Restart", "M5 12 A7 7 0 1 0 7.5 6.6 M7.8 3 L7.3 6.8 L11.2 7.3")
 
   private fun line(name: String, path: String, autoMirror: Boolean = false) = lazy {
     ImageVector.Builder(

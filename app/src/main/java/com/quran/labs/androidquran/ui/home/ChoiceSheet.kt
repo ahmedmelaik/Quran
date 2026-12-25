@@ -58,7 +58,7 @@ internal data class Choice(val id: Int, val name: String, val detail: String = "
 private val marks = Regex("[\\p{M}\u0640'\u2019\u02BF\u02BE-]")
 
 /** Folds what people leave out when they type: vowel marks, hamzas, accents, dashes and case. */
-private fun String.folded(): String =
+internal fun String.folded(): String =
   Normalizer.normalize(this, Normalizer.Form.NFD)
     .replace(marks, "")
     .replace('\u0629', '\u0647') // teh marbuta to heh
@@ -142,7 +142,7 @@ internal fun ChoiceSheet(
 }
 
 @Composable
-private fun SearchField(query: String, onQuery: (String) -> Unit) {
+internal fun SearchField(query: String, onQuery: (String) -> Unit) {
   val look = LocalLook.current
   val hint = stringResource(R.string.listen_search)
   Row(

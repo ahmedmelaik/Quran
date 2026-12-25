@@ -79,6 +79,7 @@ import com.quran.labs.androidquran.QuranPreferenceActivity
 import com.quran.labs.androidquran.R
 import com.quran.labs.androidquran.SearchActivity
 import com.quran.labs.androidquran.ShortcutsActivity
+import com.quran.labs.androidquran.adhkar.AdhkarActivity
 import com.quran.labs.androidquran.common.audio.model.QariItem
 import com.quran.labs.androidquran.common.audio.repository.CurrentQariManager
 import com.quran.labs.androidquran.common.ui.core.QuranTheme
@@ -686,6 +687,7 @@ class QuranActivity : AppCompatActivity(),
       onOpenPage = ::jumpTo,
       onContinue = ::jumpToLastPage,
       onOpenIndex = { openIndex(it) },
+      onOpenTexts = { startActivity(AdhkarActivity.intent(this, it)) },
       contentPadding = padding
     )
   }

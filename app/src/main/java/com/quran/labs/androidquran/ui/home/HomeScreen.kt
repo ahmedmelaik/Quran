@@ -41,6 +41,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.quran.labs.androidquran.R
+import com.quran.labs.androidquran.adhkar.TextPart
 import com.quran.labs.androidquran.common.ui.core.QuranIcons
 import com.quran.labs.androidquran.common.ui.core.look.Dial
 import com.quran.labs.androidquran.common.ui.core.look.LocalLook
@@ -77,6 +78,7 @@ internal fun HomeScreen(
   onOpenPage: (Int) -> Unit,
   onContinue: () -> Unit,
   onOpenIndex: (IndexPart) -> Unit,
+  onOpenTexts: (TextPart) -> Unit,
   contentPadding: PaddingValues,
   modifier: Modifier = Modifier
 ) {
@@ -98,6 +100,7 @@ internal fun HomeScreen(
       ContinueButton(hasPlace = place != null, onContinue)
       if (place != null) Dials(place)
       Tiles(onOpenIndex)
+      TextTiles(onOpenTexts)
     }
   }
 }
@@ -327,6 +330,35 @@ private fun Tiles(onOpen: (IndexPart) -> Unit) {
       TileButton(
         3, LookIcons.Note, stringResource(R.string.index_notes), stringResource(R.string.home_on_ayahs)
       ) { onOpen(IndexPart.NOTES) }
+    }
+  }
+}
+
+@Composable
+private fun TextTiles(onOpen: (TextPart) -> Unit) {
+  Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+    Text(
+      stringResource(R.string.adhkar_section),
+      color = LocalLook.current.ink,
+      style = MaterialTheme.typography.titleMedium,
+      fontWeight = FontWeight.Bold,
+      modifier = Modifier.semantics { heading() }
+    )
+    Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+      TileButton(2, LookIcons.Sun, stringResource(R.string.adhkar_morning), "") { onOpen(TextPart.MORNING) }
+      TileButton(3, LookIcons.Moon, stringResource(R.string.adhkar_evening), "") { onOpen(TextPart.EVENING) }
+    }
+    Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+      TileButton(
+        0, LookIcons.Beads, stringResource(R.string.adhkar_title), stringResource(R.string.adhkar_hisn)
+      ) { onOpen(TextPart.ADHKAR) }
+      TileButton(1, LookIcons.Quote, stringResource(R.string.adhkar_hadiths), "") { onOpen(TextPart.HADITHS) }
+    }
+    Row {
+      TileButton(
+        3, LookIcons.Book, stringResource(R.string.adhkar_nawawi),
+        stringResource(R.string.adhkar_nawawi_count, QuranUtils.getLocalizedNumber(42))
+      ) { onOpen(TextPart.NAWAWI) }
     }
   }
 }

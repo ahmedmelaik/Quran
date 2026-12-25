@@ -220,6 +220,11 @@
         android:theme="@style/QuranToolBarDayNight"
         android:exported="false"/>
 
+    <activity
+        android:name=".adhkar.AdhkarActivity"
+        android:theme="@style/QuranToolBarDayNight"
+        android:exported="false"/>
+
     <service
         android:name=".prayer.AdhanService"
         android:exported="false"
